@@ -21,14 +21,24 @@ export default function Home() {
       .then((res) => {
         if (mounted) {
           setFeaturedVenues(res?.data || []);
+          // Clear any stale error on success
+          setError(null);
         }
       })
       .catch((err) => {
         if (mounted) {
-          setError(
-            err.response?.data?.message ||
-              'Unable to load featured venues. Please ensure the backend server is running.'
-          );
+          // Only show user-facing error for genuine network/server failures
+          const status = err.response?.status;
+          if (!status || status >= 500) {
+            setError(
+              err.response?.data?.message ||
+                'Unable to load venues at this time. Please try again later.'
+            );
+          } else {
+            // 4xx — treat as empty, not an error
+            setFeaturedVenues([]);
+            setError(null);
+          }
         }
       })
       .finally(() => {

@@ -25,7 +25,9 @@ import VenueCard from '../components/VenueCard';
 import { VenueDetailSkeleton } from '../components/LoadingSkeleton';
 import { getVenueById, getVenues } from '../services/venueService';
 import { useFavorites } from '../context/FavoritesContext';
+import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../utils/validation';
+import { toast } from 'sonner';
 
 function getAmenityIcon(amenity) {
   const lower = amenity.toLowerCase();
@@ -44,6 +46,8 @@ function getAmenityIcon(amenity) {
 export default function VenueDetails() {
   const { id } = useParams();
   const { isFavorite, addFavorite, removeFavorite } = useFavorites();
+  const { user, isAuthenticated, toggleSavedVenue } = useAuth();
+  const [savingToProfile, setSavingToProfile] = useState(false);
 
   const [venue, setVenue] = useState(null);
   const [relatedVenues, setRelatedVenues] = useState([]);
@@ -113,10 +117,29 @@ export default function VenueDetails() {
 
   const venueId = venue._id || venue.id;
   const liked = isFavorite(venueId);
+  const savedInProfile = isAuthenticated && user?.savedVenues?.some(
+    (sv) => (typeof sv === 'object' ? sv._id?.toString() : sv?.toString()) === venueId?.toString()
+  );
 
   const handleToggleFavorite = () => {
     if (liked) removeFavorite(venueId);
     else addFavorite(venueId);
+  };
+
+  const handleToggleSaveToProfile = async () => {
+    if (!isAuthenticated) {
+      toast.info('Sign in to save venues to your profile.');
+      return;
+    }
+    setSavingToProfile(true);
+    try {
+      const res = await toggleSavedVenue(venueId);
+      toast.success(res?.saved ? 'Venue saved to your profile!' : 'Venue removed from your profile.');
+    } catch {
+      toast.error('Could not update saved venues. Please try again.');
+    } finally {
+      setSavingToProfile(false);
+    }
   };
 
   const scrollToEnquiry = () => {
@@ -179,18 +202,35 @@ export default function VenueDetails() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleToggleFavorite}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-all ${
-                    liked
-                      ? 'bg-red-50 border-red-200 text-red-600'
-                      : 'bg-white border-gray-200 text-dark hover:border-red-300 hover:text-red-500'
-                  }`}
-                >
-                  <Heart className={`w-4 h-4 ${liked ? 'fill-current' : ''}`} />
-                  {liked ? 'Saved' : 'Save Venue'}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleToggleFavorite}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-all ${
+                      liked
+                        ? 'bg-red-50 border-red-200 text-red-600'
+                        : 'bg-white border-gray-200 text-dark hover:border-red-300 hover:text-red-500'
+                    }`}
+                    title="Save to local favourites"
+                  >
+                    <Heart className={`w-4 h-4 ${liked ? 'fill-current' : ''}`} />
+                    {liked ? 'Liked' : 'Like'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleToggleSaveToProfile}
+                    disabled={savingToProfile}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-all disabled:opacity-60 ${
+                      savedInProfile
+                        ? 'bg-primary/10 border-primary/30 text-primary'
+                        : 'bg-white border-gray-200 text-dark hover:border-primary hover:text-primary'
+                    }`}
+                    title={isAuthenticated ? 'Save to your profile' : 'Sign in to save to profile'}
+                  >
+                    <Heart className={`w-4 h-4 ${savedInProfile ? 'fill-current text-primary' : ''}`} />
+                    {savingToProfile ? 'Saving…' : savedInProfile ? 'Saved to Profile' : 'Save to Profile'}
+                  </button>
+                </div>
               </div>
 
               <div className="border-t border-gray-100 pt-6 mt-6">

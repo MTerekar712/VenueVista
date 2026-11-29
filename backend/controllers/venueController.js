@@ -75,7 +75,13 @@ const getVenues = async (req, res, next) => {
 
 const getFeaturedVenues = async (req, res, next) => {
   try {
-    const venues = await Venue.find({ featured: true }).limit(6).sort({ rating: -1 });
+    // Try featured venues first
+    let venues = await Venue.find({ featured: true }).limit(6).sort({ rating: -1 });
+
+    // Fallback: if no featured venues exist in DB, return top-rated venues
+    if (!venues || venues.length === 0) {
+      venues = await Venue.find({}).limit(6).sort({ rating: -1 });
+    }
 
     res.status(200).json({
       success: true,
