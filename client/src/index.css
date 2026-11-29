@@ -8,7 +8,7 @@
     font-family: 'Inter', sans-serif;
   }
   body {
-    @apply bg-ivory text-dark antialiased;
+    @apply bg-ivory text-dark antialiased transition-colors duration-300 dark:bg-[#111715] dark:text-[#F3F1EC];
   }
 }
 
@@ -17,7 +17,7 @@
     @apply bg-primary text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-primary-dark hover:shadow-lg active:scale-[0.98];
   }
   .btn-outline {
-    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-primary hover:text-white;
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-primary hover:text-white dark:border-[#78B99D] dark:text-[#78B99D] dark:hover:bg-primary dark:hover:text-white dark:hover:border-primary;
   }
   .btn-gold {
     @apply bg-gold text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-opacity-90 hover:shadow-lg active:scale-[0.98];
@@ -28,4 +28,71 @@
   .container-custom {
     @apply max-w-7xl mx-auto;
   }
+}
+
+/* Global dark-mode surface & typography adaptation for VenueVista palette */
+html.dark .bg-ivory {
+  background-color: #111715;
+}
+
+html.dark .bg-white {
+  background-color: #1A2420;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(22, 30, 27, 0.95);
+}
+
+html.dark .bg-white\/90 {
+  background-color: rgba(26, 36, 32, 0.92);
+}
+
+html.dark .bg-sage {
+  background-color: #22302A;
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: #202C27;
+}
+
+html.dark .text-dark {
+  color: #F3F1EC;
+}
+
+html.dark .text-muted {
+  color: #A6B0AC;
+}
+
+html.dark .text-primary {
+  color: #78B99D;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-800 {
+  color: #E2E6E4;
+}
+
+html.dark .text-gray-500,
+html.dark .text-gray-600 {
+  color: #A6B0AC;
+}
+
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark input:not([type='checkbox']):not([type='radio']),
+html.dark select,
+html.dark textarea {
+  background-color: #141C19;
+  color: #F3F1EC;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7E8A85;
 }

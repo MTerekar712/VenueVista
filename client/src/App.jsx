@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { FavoritesProvider } from './context/FavoritesContext';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -18,7 +19,9 @@ import Signup from './pages/Signup';
 import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 
-function App() {
+function AppContent() {
+  const { theme } = useTheme();
+
   return (
     <AuthProvider>
       <FavoritesProvider>
@@ -47,6 +50,7 @@ function App() {
         </main>
         <Footer />
         <Toaster
+          theme={theme}
           position="top-right"
           toastOptions={{
             style: {
@@ -58,6 +62,14 @@ function App() {
         />
       </FavoritesProvider>
     </AuthProvider>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
 

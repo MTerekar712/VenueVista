@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Landmark, Menu, X, Heart, Sparkles, User, LogOut, ChevronDown } from 'lucide-react';
+import { Landmark, Menu, X, Heart, Sparkles, User, LogOut, ChevronDown, Sun, Moon } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -22,6 +23,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const { favoritesCount } = useFavorites();
   const { user, isAuthenticated, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const isHome = location.pathname === '/';
 
   useEffect(() => {
@@ -134,6 +136,36 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={isDark}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={toggleTheme}
+              className={`relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-gold/60 ${
+                scrolled || !isHome
+                  ? isDark
+                    ? 'bg-primary border-white/20'
+                    : 'bg-sage border-gray-200'
+                  : isDark
+                    ? 'bg-primary/90 border-white/30'
+                    : 'bg-white/20 border-white/30'
+              }`}
+            >
+              <span
+                className={`inline-flex h-6 w-6 transform items-center justify-center rounded-full bg-white text-primary shadow-sm transition-transform duration-300 ${
+                  isDark ? 'translate-x-7' : 'translate-x-1'
+                }`}
+              >
+                {isDark ? (
+                  <Moon className="w-3.5 h-3.5 text-primary" />
+                ) : (
+                  <Sun className="w-3.5 h-3.5 text-gold" />
+                )}
+              </span>
+            </button>
+
             <Link
               to="/explore?favoritesOnly=true"
               className={`relative p-2 rounded-lg transition-all duration-200 ${textColor} hover:bg-black/10`}
@@ -213,13 +245,26 @@ export default function Navbar() {
             )}
           </div>
 
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${textColor} hover:bg-black/10`}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <div className="flex items-center gap-1 lg:hidden">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={isDark}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={toggleTheme}
+              className={`p-2 rounded-lg transition-colors ${textColor} hover:bg-black/10`}
+            >
+              {isDark ? <Sun className="w-5 h-5 text-gold" /> : <Moon className="w-5 h-5" />}
+            </button>
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className={`p-2 rounded-lg transition-colors ${textColor} hover:bg-black/10`}
+              aria-label="Toggle menu"
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -299,6 +344,28 @@ export default function Navbar() {
               </span>
             )}
           </Link>
+          <div className="px-4 py-3 rounded-lg flex items-center justify-between text-dark">
+            <span className="font-medium flex items-center gap-2">
+              {isDark ? <Moon className="w-4 h-4 text-gold" /> : <Sun className="w-4 h-4 text-gold" />}
+              {isDark ? 'Dark Mode' : 'Light Mode'}
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={isDark}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={toggleTheme}
+              className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-300 ${
+                isDark ? 'bg-primary border-white/20' : 'bg-sage border-gray-200'
+              }`}
+            >
+              <span
+                className={`inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-300 ${
+                  isDark ? 'translate-x-6' : 'translate-x-1'
+                }`}
+              />
+            </button>
+          </div>
           <div className="pt-4 mt-2 border-t border-gray-100 space-y-2">
             {isAuthenticated ? (
               <>
