@@ -44,7 +44,9 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/venues', venueRoutes);
+app.use('/venues', venueRoutes);
 app.use('/api/enquiries', enquiryRoutes);
+app.use('/enquiries', enquiryRoutes);
 
 app.use(errorHandler);
 
