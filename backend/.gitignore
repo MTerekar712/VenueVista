@@ -1,2 +1,13 @@
 node_modules/
 .env
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Ignore copied env files
+.env copy
+backend/.env
+backend/.env copy
+backend/.env.*
+!backend/.env.example
