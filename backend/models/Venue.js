@@ -1,0 +1,76 @@
+const mongoose = require('mongoose');
+
+const venueSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: [true, 'Venue name is required'],
+    trim: true,
+  },
+  slug: {
+    type: String,
+    required: [true, 'Slug is required'],
+    unique: true,
+  },
+  location: {
+    type: String,
+    required: [true, 'Location is required'],
+  },
+  city: {
+    type: String,
+    required: [true, 'City is required'],
+    default: 'Mumbai',
+  },
+  description: {
+    type: String,
+    required: [true, 'Description is required'],
+  },
+  images: {
+    type: [String],
+    default: [],
+  },
+  eventTypes: {
+    type: [String],
+    default: [],
+  },
+  venueType: {
+    type: String,
+    required: [true, 'Venue type is required'],
+    enum: {
+      values: ['Banquet Hall', 'Resort', 'Lawn/Farmhouse', 'Hotel', 'Rooftop', 'Convention Centre'],
+      message: '{VALUE} is not a valid venue type',
+    },
+  },
+  capacityMin: {
+    type: Number,
+    required: [true, 'Minimum capacity is required'],
+  },
+  capacityMax: {
+    type: Number,
+    required: [true, 'Maximum capacity is required'],
+  },
+  startingPrice: {
+    type: Number,
+    required: [true, 'Starting price is required'],
+  },
+  amenities: {
+    type: [String],
+    default: [],
+  },
+  rating: {
+    type: Number,
+    min: [0, 'Rating cannot be less than 0'],
+    max: [5, 'Rating cannot be more than 5'],
+  },
+  featured: {
+    type: Boolean,
+    default: false,
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+venueSchema.index({ name: 'text', location: 'text', city: 'text', description: 'text' });
+
+module.exports = mongoose.model('Venue', venueSchema);
