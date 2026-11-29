@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import { Sparkles, AlertCircle, ArrowUpDown, ChevronDown } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Sparkles, AlertCircle, ArrowUpDown, ChevronDown, Bookmark } from 'lucide-react';
+import { toast } from 'sonner';
 import { planEvent, refinePlan } from '../services/aiService';
+import { useAuth } from '../context/AuthContext';
 import EventInputForm from '../components/ai/EventInputForm';
 import AiLoadingSteps from '../components/ai/AiLoadingSteps';
 import RecommendedVenueCard from '../components/ai/RecommendedVenueCard';
@@ -29,8 +32,11 @@ function sortVenues(venues, sortBy) {
 }
 
 export default function AiPlanner() {
+  const { isAuthenticated, saveAiPlan } = useAuth();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [refineLoading, setRefineLoading] = useState(false);
+  const [savingPlan, setSavingPlan] = useState(false);
   const [error, setError] = useState(null);
   const [planData, setPlanData] = useState(null);
   const [activeTab, setActiveTab] = useState('venues');
@@ -166,11 +172,37 @@ export default function AiPlanner() {
                     <span className="text-dark"><span className="text-muted">Budget:</span> <strong>₹{Number(planData.requirements.budget).toLocaleString('en-IN')}</strong></span>
                   )}
                 </div>
-                {!planData.hasGeminiKey && (
-                  <span className="ml-auto text-xs text-amber-600 bg-amber-50 border border-amber-100 px-2 py-1 rounded-lg">
-                    ⚠️ AI unavailable — using smart matching
-                  </span>
-                )}
+                <div className="ml-auto flex items-center gap-3">
+                  {!planData.hasGeminiKey && (
+                    <span className="text-xs text-amber-600 bg-amber-50 border border-amber-100 px-2 py-1 rounded-lg">
+                      ⚠️ AI unavailable — using smart matching
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    disabled={savingPlan}
+                    onClick={async () => {
+                      if (!isAuthenticated) {
+                        toast.info('Please sign in to save your AI event plan.');
+                        navigate('/login', { state: { from: { pathname: '/ai-planner' } } });
+                        return;
+                      }
+                      setSavingPlan(true);
+                      try {
+                        await saveAiPlan(planData);
+                        toast.success('Event plan saved to your profile!');
+                      } catch {
+                        toast.error('Could not save plan. Please try again.');
+                      } finally {
+                        setSavingPlan(false);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-dark transition-colors disabled:opacity-60"
+                  >
+                    <Bookmark className="w-3.5 h-3.5" />
+                    {savingPlan ? 'Saving…' : 'Save Plan to Profile'}
+                  </button>
+                </div>
               </div>
             )}
 

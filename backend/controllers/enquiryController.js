@@ -43,6 +43,7 @@ const createEnquiry = async (req, res, next) => {
     }
 
     const enquiryData = {
+      userId: req.user?._id || null,
       customerName: req.body.customerName,
       email: req.body.email,
       phone: req.body.phone,

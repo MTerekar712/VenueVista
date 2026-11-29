@@ -2,15 +2,18 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const dotenv = require('dotenv');
+const cookieParser = require('cookie-parser');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
 const venueRoutes = require('./routes/venueRoutes');
 const enquiryRoutes = require('./routes/enquiryRoutes');
 const aiPlannerRoutes = require('./routes/aiPlannerRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 
 const allowedOrigins = [
   process.env.CLIENT_URL?.replace(/\/+$/, ''),
@@ -34,6 +37,7 @@ app.use(cors({
 }));
 
 app.use(express.json());
+app.use(cookieParser());
 app.use(morgan('dev'));
 
 app.get('/api/health', (req, res) => {
@@ -50,6 +54,8 @@ app.use('/api/enquiries', enquiryRoutes);
 app.use('/enquiries', enquiryRoutes);
 app.use('/api/ai', aiPlannerRoutes);
 app.use('/ai', aiPlannerRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
 
 app.use(errorHandler);
 

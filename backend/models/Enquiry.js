@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 
 const enquirySchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    default: null,
+  },
   customerName: {
     type: String,
     required: [true, 'Customer name is required'],

@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Landmark, Menu, X, Heart, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Landmark, Menu, X, Heart, Sparkles, User, LogOut, ChevronDown } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
+import { useAuth } from '../context/AuthContext';
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -15,8 +16,12 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
   const { favoritesCount } = useFavorites();
+  const { user, isAuthenticated, logout } = useAuth();
   const isHome = location.pathname === '/';
 
   useEffect(() => {
@@ -27,7 +32,25 @@ export default function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setUserMenuOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
+        setUserMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
+
+  const handleLogout = async () => {
+    await logout();
+    setUserMenuOpen(false);
+    setMobileOpen(false);
+    navigate('/');
+  };
 
   useEffect(() => {
     if (mobileOpen) {
@@ -123,9 +146,71 @@ export default function Navbar() {
                 </span>
               )}
             </Link>
-            <Link to="/explore" className="btn-primary text-sm py-2.5 px-5">
-              Find Your Venue
-            </Link>
+
+            {isAuthenticated ? (
+              <div className="relative" ref={userMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setUserMenuOpen((prev) => !prev)}
+                  className={`flex items-center gap-2 py-1.5 pl-1.5 pr-3 rounded-full border transition-all ${
+                    scrolled || !isHome
+                      ? 'border-gray-200 bg-white text-dark hover:border-primary'
+                      : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
+                  }`}
+                >
+                  {user?.profilePicture ? (
+                    <img
+                      src={user.profilePicture}
+                      alt={user.name}
+                      referrerPolicy="no-referrer"
+                      className="w-7 h-7 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span className="w-7 h-7 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center">
+                      {(user?.name || 'U').charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  <span className="text-sm font-medium max-w-[110px] truncate">{user?.name?.split(' ')[0]}</span>
+                  <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+                </button>
+
+                {userMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50">
+                    <div className="px-4 py-2 border-b border-gray-100">
+                      <p className="text-sm font-semibold text-dark truncate">{user?.name}</p>
+                      <p className="text-xs text-muted truncate">{user?.email}</p>
+                    </div>
+                    <Link
+                      to="/profile"
+                      className="flex items-center gap-2 px-4 py-2.5 text-sm text-dark hover:bg-sage transition-colors"
+                    >
+                      <User className="w-4 h-4 text-primary" />
+                      My Profile
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      Sign Out
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/login"
+                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${textColor} hover:bg-black/10`}
+                >
+                  Sign In
+                </Link>
+                <Link to="/signup" className="btn-primary text-sm py-2.5 px-5">
+                  Sign Up
+                </Link>
+              </div>
+            )}
           </div>
 
           <button
@@ -214,10 +299,35 @@ export default function Navbar() {
               </span>
             )}
           </Link>
-          <div className="pt-4 mt-2 border-t border-gray-100">
-            <Link to="/explore" className="btn-primary w-full text-center block">
-              Find Your Venue
-            </Link>
+          <div className="pt-4 mt-2 border-t border-gray-100 space-y-2">
+            {isAuthenticated ? (
+              <>
+                <Link
+                  to="/profile"
+                  className="px-4 py-3 rounded-lg text-dark hover:bg-sage transition-colors font-medium flex items-center gap-2"
+                >
+                  <User className="w-4 h-4 text-primary" />
+                  My Profile ({user?.name?.split(' ')[0]})
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors font-medium flex items-center gap-2"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="btn-outline w-full text-center block">
+                  Sign In
+                </Link>
+                <Link to="/signup" className="btn-primary w-full text-center block">
+                  Sign Up
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       </div>
