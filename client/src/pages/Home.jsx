@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import Hero from '../components/Hero';
 import Categories from '../components/Categories';
 import VenueGrid from '../components/VenueGrid';
@@ -72,6 +72,34 @@ export default function Home() {
       </section>
 
       <HowItWorks />
+
+      {/* AI Event Planner CTA Section */}
+      <section className="py-16 md:py-20 section-padding bg-white">
+        <div className="container-custom">
+          <div className="bg-primary-dark rounded-3xl p-8 md:p-12 lg:p-14 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative overflow-hidden">
+            <div className="max-w-2xl relative z-10">
+              <div className="inline-flex items-center gap-2 bg-gold/20 text-gold px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
+                <Sparkles className="w-3.5 h-3.5" />
+                VenueVista AI
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">
+                Not sure where to start? Plan your event with AI
+              </h2>
+              <p className="text-white/75 text-base md:text-lg leading-relaxed">
+                Describe your dream wedding, corporate summit, or celebration in plain English. Get matched with real venues, a tailored budget breakdown, and a custom checklist in seconds.
+              </p>
+            </div>
+            <Link
+              to="/ai-planner"
+              className="btn-gold inline-flex items-center gap-2.5 px-7 py-4 text-base font-semibold shrink-0 relative z-10"
+            >
+              <Sparkles className="w-5 h-5" />
+              Try AI Event Planner
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <Testimonials />
 

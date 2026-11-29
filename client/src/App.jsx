@@ -10,6 +10,7 @@ import Explore from './pages/Explore';
 import VenueDetails from './pages/VenueDetails';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import AiPlanner from './pages/AiPlanner';
 import NotFound from './pages/NotFound';
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
           <Route path="/venues/:id" element={<VenueDetails />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/ai-planner" element={<AiPlanner />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Landmark, Menu, X, Heart } from 'lucide-react';
+import { Landmark, Menu, X, Heart, Sparkles } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
 
 const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/explore', label: 'Explore Venues' },
   { to: '/#categories', label: 'Categories', isAnchor: true },
+  { to: '/ai-planner', label: 'AI Planner', isAi: true },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -71,6 +72,23 @@ export default function Navbar() {
                 >
                   {link.label}
                 </Link>
+              ) : link.isAi ? (
+                <NavLink
+                  key={link.label}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5 ${
+                      isActive
+                        ? scrolled || !isHome
+                          ? 'text-primary bg-sage'
+                          : 'text-white bg-white/20'
+                        : `${textColor} hover:bg-black/10`
+                    }`
+                  }
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-gold" />
+                  {link.label}
+                </NavLink>
               ) : (
                 <NavLink
                   key={link.label}
@@ -156,6 +174,19 @@ export default function Navbar() {
               >
                 {link.label}
               </Link>
+            ) : link.isAi ? (
+              <NavLink
+                key={link.label}
+                to={link.to}
+                className={({ isActive }) =>
+                  `px-4 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
+                    isActive ? 'text-primary bg-sage' : 'text-dark hover:bg-sage'
+                  }`
+                }
+              >
+                <Sparkles className="w-4 h-4 text-gold" />
+                {link.label}
+              </NavLink>
             ) : (
               <NavLink
                 key={link.label}
