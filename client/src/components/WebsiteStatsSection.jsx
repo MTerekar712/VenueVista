@@ -8,7 +8,7 @@ const STAT_ITEMS = [
   { key: 'uniqueVisitors', label: 'Unique Visitors', icon: Users },
   { key: 'registeredUsers', label: 'Registered Users', icon: UserCheck },
   { key: 'totalVenues', label: 'Curated Venues', icon: Building2 },
-  { key: 'totalEnquiries', label: 'Enquiries Submitted', icon: CalendarCheck },
+  // { key: 'totalEnquiries', label: 'Enquiries Submitted', icon: CalendarCheck },
 ];
 
 function StatCounter({ value }) {
