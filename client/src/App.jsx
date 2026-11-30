@@ -1,6 +1,8 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
+import { PageTransition } from './components/MotionPrimitives';
 import { FavoritesProvider } from './context/FavoritesContext';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
@@ -21,47 +23,52 @@ import NotFound from './pages/NotFound';
 
 function AppContent() {
   const { theme } = useTheme();
+  const location = useLocation();
 
   return (
-    <AuthProvider>
-      <FavoritesProvider>
-        <ScrollToTop />
-        <Navbar />
-        <main className="min-h-screen">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/explore" element={<Explore />} />
-            <Route path="/venues/:id" element={<VenueDetails />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/ai-planner" element={<AiPlanner />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route
-              path="/profile"
-              element={
-                <ProtectedRoute>
-                  <Profile />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
-        <Toaster
-          theme={theme}
-          position="top-right"
-          toastOptions={{
-            style: {
-              fontFamily: 'Inter, sans-serif',
-            },
-          }}
-          richColors
-          closeButton
-        />
-      </FavoritesProvider>
-    </AuthProvider>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <FavoritesProvider>
+          <ScrollToTop />
+          <Navbar />
+          <main className="min-h-screen overflow-x-hidden">
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
+                <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+                <Route path="/explore" element={<PageTransition><Explore /></PageTransition>} />
+                <Route path="/venues/:id" element={<PageTransition><VenueDetails /></PageTransition>} />
+                <Route path="/about" element={<PageTransition><About /></PageTransition>} />
+                <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+                <Route path="/ai-planner" element={<PageTransition><AiPlanner /></PageTransition>} />
+                <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
+                <Route path="/signup" element={<PageTransition><Signup /></PageTransition>} />
+                <Route
+                  path="/profile"
+                  element={
+                    <ProtectedRoute>
+                      <PageTransition><Profile /></PageTransition>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
+              </Routes>
+            </AnimatePresence>
+          </main>
+          <Footer />
+          <Toaster
+            theme={theme}
+            position="top-right"
+            toastOptions={{
+              style: {
+                fontFamily: 'Inter, sans-serif',
+              },
+            }}
+            richColors
+            closeButton
+          />
+        </FavoritesProvider>
+      </AuthProvider>
+    </MotionConfig>
   );
 }
 

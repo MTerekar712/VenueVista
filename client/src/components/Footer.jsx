@@ -38,7 +38,7 @@ export default function Footer() {
                 href="#instagram"
                 onClick={(e) => e.preventDefault()}
                 aria-label="Instagram"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-gold hover:text-white transition-colors"
+                className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-gold hover:text-white transition-colors"
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -46,7 +46,7 @@ export default function Footer() {
                 href="#facebook"
                 onClick={(e) => e.preventDefault()}
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-gold hover:text-white transition-colors"
+                className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-gold hover:text-white transition-colors"
               >
                 <Facebook className="w-4 h-4" />
               </a>
@@ -54,7 +54,7 @@ export default function Footer() {
                 href="#twitter"
                 onClick={(e) => e.preventDefault()}
                 aria-label="Twitter"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-gold hover:text-white transition-colors"
+                className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-gold hover:text-white transition-colors"
               >
                 <Twitter className="w-4 h-4" />
               </a>
@@ -62,7 +62,7 @@ export default function Footer() {
                 href="#linkedin"
                 onClick={(e) => e.preventDefault()}
                 aria-label="LinkedIn"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-gold hover:text-white transition-colors"
+                className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:bg-gold hover:text-white transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
               </a>

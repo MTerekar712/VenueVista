@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, AlertCircle, ArrowUpDown, ChevronDown, Bookmark } from 'lucide-react';
+import { Sparkles, AlertCircle, ArrowUpDown, ChevronDown, Bookmark, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
 import { planEvent, refinePlan } from '../services/aiService';
 import { useAuth } from '../context/AuthContext';
+import { REGION_GROUPS } from '../data/mumbaiRegions';
 import EventInputForm from '../components/ai/EventInputForm';
 import AiLoadingSteps from '../components/ai/AiLoadingSteps';
 import RecommendedVenueCard from '../components/ai/RecommendedVenueCard';
@@ -38,6 +39,7 @@ export default function AiPlanner() {
   const [refineLoading, setRefineLoading] = useState(false);
   const [savingPlan, setSavingPlan] = useState(false);
   const [error, setError] = useState(null);
+  const [locationBlocked, setLocationBlocked] = useState(null);
   const [planData, setPlanData] = useState(null);
   const [activeTab, setActiveTab] = useState('venues');
   const [sortBy, setSortBy] = useState('score');
@@ -45,6 +47,7 @@ export default function AiPlanner() {
   const handlePlan = async (payload) => {
     setLoading(true);
     setError(null);
+    setLocationBlocked(null);
     setPlanData(null);
     try {
       const response = await planEvent(payload);
@@ -55,8 +58,16 @@ export default function AiPlanner() {
         setError(response.message || 'Failed to generate plan.');
       }
     } catch (err) {
-      const msg = err.response?.data?.message || err.message || 'Something went wrong. Please try again.';
-      setError(msg);
+      const data = err.response?.data;
+      if (data?.code === 'UNSUPPORTED_LOCATION') {
+        setLocationBlocked({
+          location: data.unsupportedLocation || payload.location || 'that location',
+          message: data.message,
+        });
+      } else {
+        const msg = data?.message || err.message || 'Something went wrong. Please try again.';
+        setError(msg);
+      }
     } finally {
       setLoading(false);
     }
@@ -66,6 +77,7 @@ export default function AiPlanner() {
     if (!planData) return;
     setRefineLoading(true);
     setError(null);
+    setLocationBlocked(null);
     try {
       const response = await refinePlan({
         existingRequirements: planData.requirements,
@@ -81,7 +93,19 @@ export default function AiPlanner() {
         setActiveTab('venues');
       }
     } catch (err) {
-      setError('Failed to refine plan. Please try again.');
+      const data = err.response?.data;
+      if (data?.code === 'UNSUPPORTED_LOCATION') {
+        const msg = data.message || 'AI Event Planner currently supports Mumbai, Navi Mumbai, and Thane only.';
+        setLocationBlocked({
+          location: data.unsupportedLocation || 'that location',
+          message: msg,
+        });
+        toast.warning(msg);
+      } else {
+        const msg = data?.message || 'Failed to refine plan. Please try again.';
+        setError(msg);
+        toast.error(msg);
+      }
     } finally {
       setRefineLoading(false);
     }
@@ -99,7 +123,7 @@ export default function AiPlanner() {
               <Sparkles className="w-4 h-4" />
               AI-Powered Event Planner
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+            <h1 className="heading-hero font-bold mb-4">
               Plan Your Perfect Event with AI
             </h1>
             <p className="text-white/70 text-lg leading-relaxed">
@@ -134,6 +158,26 @@ export default function AiPlanner() {
         </section>
       )}
 
+      {/* Unsupported location notice */}
+      {locationBlocked && !loading && (
+        <section className="section-padding py-6">
+          <div className="container-custom">
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 sm:p-6 flex items-start gap-3">
+              <MapPin className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-amber-900 text-sm">
+                  Location outside supported region ({locationBlocked.location})
+                </p>
+                <p className="text-amber-800 text-sm mt-1">
+                  {locationBlocked.message ||
+                    'VenueVista AI currently plans events for Mumbai, Navi Mumbai, and Thane only. Please choose an area within these regions and try again.'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Error state */}
       {error && !loading && (
         <section className="section-padding py-6">
@@ -162,9 +206,28 @@ export default function AiPlanner() {
                   {planData.requirements.eventType && (
                     <span className="text-dark"><span className="text-muted">Event:</span> <strong className="capitalize">{planData.requirements.eventType}</strong></span>
                   )}
-                  {planData.requirements.location && (
-                    <span className="text-dark"><span className="text-muted">Location:</span> <strong>{planData.requirements.location}</strong></span>
-                  )}
+                  <label className="inline-flex items-center gap-1.5 text-dark">
+                    <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span className="text-muted">Location:</span>
+                    <select
+                      aria-label="Edit detected location"
+                      value={planData.requirements.location || ''}
+                      disabled={refineLoading}
+                      onChange={(e) => handleRefine(`Change location to ${e.target.value || 'Mumbai, Navi Mumbai, or Thane'}`)}
+                      className="px-2 py-1 rounded-lg border border-gray-200 bg-white text-dark text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-primary/40"
+                    >
+                      <option value="">All Mumbai Region</option>
+                      {REGION_GROUPS.map((group) => (
+                        <optgroup key={group.region} label={group.region}>
+                          {group.areas.map((area) => (
+                            <option key={area} value={area}>
+                              {area === group.region ? `All ${group.region}` : area}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
                   {planData.requirements.guestCount && (
                     <span className="text-dark"><span className="text-muted">Guests:</span> <strong>{planData.requirements.guestCount}</strong></span>
                   )}

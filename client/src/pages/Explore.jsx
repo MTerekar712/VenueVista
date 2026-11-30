@@ -18,6 +18,9 @@ export default function Explore() {
     maxCapacity: searchParams.get('maxCapacity') || '',
     maxBudget: searchParams.get('maxBudget') || '',
     sort: searchParams.get('sort') || '',
+    lat: searchParams.get('lat') || '',
+    lng: searchParams.get('lng') || '',
+    radius: searchParams.get('radius') || '',
   });
 
   const [favoritesOnly, setFavoritesOnly] = useState(
@@ -35,6 +38,9 @@ export default function Explore() {
       maxCapacity: searchParams.get('maxCapacity') || '',
       maxBudget: searchParams.get('maxBudget') || '',
       sort: searchParams.get('sort') || '',
+      lat: searchParams.get('lat') || '',
+      lng: searchParams.get('lng') || '',
+      radius: searchParams.get('radius') || '',
     });
     setFavoritesOnly(searchParams.get('favoritesOnly') === 'true');
   }, [searchParams]);
@@ -73,11 +79,11 @@ export default function Explore() {
   return (
     <div className="pt-24 md:pt-28 pb-20 section-padding bg-ivory min-h-screen">
       <div className="container-custom">
-        <div className="mb-10">
+        <div className="mb-8 sm:mb-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-gold block mb-2">
             Discover Spaces
           </span>
-          <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-dark mb-3">
+          <h1 className="font-display heading-page font-bold text-dark mb-3">
             Explore Venues
           </h1>
           <p className="text-muted text-base md:text-lg max-w-2xl">

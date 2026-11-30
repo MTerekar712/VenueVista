@@ -5,6 +5,7 @@
  */
 
 const Venue = require('../models/Venue');
+const { isSupportedLocation, getRegionForArea } = require('../utils/mumbaiRegions');
 
 /**
  * Score a venue against requirements (0-100).
@@ -58,11 +59,17 @@ function scoreVenue(venue, req) {
     const loc = req.location.toLowerCase();
     const city = (venue.city || '').toLowerCase();
     const locationField = (venue.location || '').toLowerCase();
-    if (city.includes(loc) || loc.includes(city) || locationField.includes(loc)) {
+    const reqRegion = getRegionForArea(req.location);
+    const venueRegion = getRegionForArea(venue.location) || getRegionForArea(venue.city);
+
+    if (locationField.includes(loc) || loc.includes(locationField) || city === loc) {
       score += 20;
-      matchingCriteria.push(`Located in ${venue.city}`);
+      matchingCriteria.push(`Located in ${venue.location}, ${venue.city}`);
+    } else if (reqRegion && venueRegion && reqRegion === venueRegion) {
+      score += 12;
+      matchingCriteria.push(`Located in ${venue.location} (${venueRegion} region)`);
     } else {
-      missingPreferences.push(`Venue is in ${venue.city}, not ${req.location}`);
+      missingPreferences.push(`Venue is in ${venue.location}, ${venue.city}, not ${req.location}`);
     }
   } else {
     score += 10;
@@ -219,9 +226,13 @@ async function getMatchingVenues(requirements) {
 
     let venues = await Venue.find(query).lean();
 
-    // If too few results, relax the query
+    // Restrict AI recommendations strictly to venues inside Mumbai, Navi Mumbai, and Thane
+    venues = venues.filter((v) => isSupportedLocation(v.location));
+
+    // If too few results, relax the query (while keeping Mumbai/Navi Mumbai/Thane restriction)
     if (venues.length < 3) {
-      venues = await Venue.find({}).lean();
+      const allVenues = await Venue.find({}).lean();
+      venues = allVenues.filter((v) => isSupportedLocation(v.location));
     }
 
     // Score all venues

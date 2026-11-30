@@ -206,7 +206,7 @@ export default function VenueDetails() {
                   <button
                     type="button"
                     onClick={handleToggleFavorite}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-all ${
+                    className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border text-sm font-medium transition-all ${
                       liked
                         ? 'bg-red-50 border-red-200 text-red-600'
                         : 'bg-white border-gray-200 text-dark hover:border-red-300 hover:text-red-500'
@@ -220,7 +220,7 @@ export default function VenueDetails() {
                     type="button"
                     onClick={handleToggleSaveToProfile}
                     disabled={savingToProfile}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-all disabled:opacity-60 ${
+                    className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border text-sm font-medium transition-all disabled:opacity-60 ${
                       savedInProfile
                         ? 'bg-primary/10 border-primary/30 text-primary'
                         : 'bg-white border-gray-200 text-dark hover:border-primary hover:text-primary'
@@ -267,18 +267,18 @@ export default function VenueDetails() {
                 <h2 className="font-display text-xl font-semibold text-dark mb-5">
                   Amenities & Facilities
                 </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
                   {venue.amenities.map((amenity) => {
                     const Icon = getAmenityIcon(amenity);
                     return (
                       <div
                         key={amenity}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-ivory/70 border border-gray-100"
+                        className="flex items-center gap-3 p-3 rounded-xl bg-ivory/70 border border-gray-100 min-w-0"
                       >
                         <div className="w-9 h-9 rounded-lg bg-sage text-primary flex items-center justify-center shrink-0">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <span className="text-sm font-medium text-dark">{amenity}</span>
+                        <span className="text-sm font-medium text-dark truncate">{amenity}</span>
                       </div>
                     );
                   })}
@@ -289,7 +289,7 @@ export default function VenueDetails() {
 
           {/* Right Column: Pricing & Quick Info */}
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 sticky top-28 space-y-6">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100 lg:sticky lg:top-28 space-y-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                   Sample Starting Estimate

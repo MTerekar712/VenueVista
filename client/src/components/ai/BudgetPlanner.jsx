@@ -77,7 +77,7 @@ export default function BudgetPlanner({ budgetPlan }) {
               <div className="flex items-start gap-3">
                 <span className="text-2xl flex-shrink-0 mt-0.5">{CATEGORY_ICONS[cat.category] || '📌'}</span>
                 <div className="flex-grow min-w-0">
-                  <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <div>
                       <span className="font-semibold text-dark text-sm">{cat.category}</span>
                       <span className="ml-2 text-xs text-muted">({cat.percentage}%)</span>
@@ -89,7 +89,7 @@ export default function BudgetPlanner({ budgetPlan }) {
                         value={currentAmount}
                         onChange={e => handleChange(cat.category, e.target.value)}
                         min="0"
-                        className="w-24 text-right text-sm font-semibold text-dark border border-gray-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary"
+                        className="w-24 sm:w-28 min-h-[40px] text-right text-sm font-semibold text-dark border border-gray-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary"
                       />
                     </div>
                   </div>

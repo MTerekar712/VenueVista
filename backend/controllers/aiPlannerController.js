@@ -7,6 +7,29 @@ const aiService = require('../services/aiService');
 const venueRecommendationService = require('../services/venueRecommendationService');
 const budgetService = require('../services/budgetService');
 const checklistService = require('../services/checklistService');
+const {
+  isSupportedLocation,
+  normalizeSupportedLocation,
+  detectUnsupportedLocationInText,
+} = require('../utils/mumbaiRegions');
+
+const UNSUPPORTED_LOCATION_MSG =
+  'VenueVista AI Event Planner currently supports Mumbai, Navi Mumbai, and Thane only. Please choose a location within these regions.';
+
+function checkUnsupportedLocation(locationValue, rawText = '') {
+  if (locationValue && typeof locationValue === 'string' && locationValue.trim()) {
+    if (!isSupportedLocation(locationValue)) {
+      return locationValue.trim();
+    }
+  }
+  if (rawText && typeof rawText === 'string') {
+    const detected = detectUnsupportedLocationInText(rawText);
+    if (detected && !isSupportedLocation(rawText)) {
+      return detected;
+    }
+  }
+  return null;
+}
 
 /** Sanitize text input */
 function sanitizeText(text) {
@@ -30,8 +53,32 @@ async function planEvent(req, res) {
       });
     }
 
+    const preCheckUnsupported = checkUnsupportedLocation(structuredFields.location, sanitizedInput);
+    if (preCheckUnsupported) {
+      return res.status(400).json({
+        success: false,
+        code: 'UNSUPPORTED_LOCATION',
+        unsupportedLocation: preCheckUnsupported,
+        message: UNSUPPORTED_LOCATION_MSG,
+      });
+    }
+
     // 1. Extract requirements
     const requirements = await aiService.extractEventRequirements(sanitizedInput, structuredFields);
+
+    const postCheckUnsupported = checkUnsupportedLocation(requirements.location);
+    if (postCheckUnsupported) {
+      return res.status(400).json({
+        success: false,
+        code: 'UNSUPPORTED_LOCATION',
+        unsupportedLocation: postCheckUnsupported,
+        message: UNSUPPORTED_LOCATION_MSG,
+      });
+    }
+
+    if (requirements.location) {
+      requirements.location = normalizeSupportedLocation(requirements.location) || requirements.location;
+    }
 
     // 2. Match venues from MongoDB
     const matchedVenues = await venueRecommendationService.getMatchingVenues(requirements);
@@ -107,7 +154,31 @@ async function extractRequirements(req, res) {
   try {
     const { userInput = '', structuredFields = {} } = req.body;
     const sanitizedInput = sanitizeText(userInput);
+
+    const preCheckUnsupported = checkUnsupportedLocation(structuredFields.location, sanitizedInput);
+    if (preCheckUnsupported) {
+      return res.status(400).json({
+        success: false,
+        code: 'UNSUPPORTED_LOCATION',
+        unsupportedLocation: preCheckUnsupported,
+        message: UNSUPPORTED_LOCATION_MSG,
+      });
+    }
+
     const requirements = await aiService.extractEventRequirements(sanitizedInput, structuredFields);
+    const postCheckUnsupported = checkUnsupportedLocation(requirements.location);
+    if (postCheckUnsupported) {
+      return res.status(400).json({
+        success: false,
+        code: 'UNSUPPORTED_LOCATION',
+        unsupportedLocation: postCheckUnsupported,
+        message: UNSUPPORTED_LOCATION_MSG,
+      });
+    }
+    if (requirements.location) {
+      requirements.location = normalizeSupportedLocation(requirements.location) || requirements.location;
+    }
+
     return res.status(200).json({ success: true, data: { requirements } });
   } catch (err) {
     console.error('[aiPlannerController] extractRequirements error:', err);
@@ -124,6 +195,15 @@ async function recommendVenues(req, res) {
     const { requirements } = req.body;
     if (!requirements) {
       return res.status(400).json({ success: false, message: 'Requirements object is required.' });
+    }
+    const unsupported = checkUnsupportedLocation(requirements.location);
+    if (unsupported) {
+      return res.status(400).json({
+        success: false,
+        code: 'UNSUPPORTED_LOCATION',
+        unsupportedLocation: unsupported,
+        message: UNSUPPORTED_LOCATION_MSG,
+      });
     }
     const matchedVenues = await venueRecommendationService.getMatchingVenues(requirements);
     return res.status(200).json({ success: true, data: { venues: matchedVenues } });
@@ -184,10 +264,35 @@ async function refinePlan(req, res) {
     if (!existingRequirements || !userMessage) {
       return res.status(400).json({ success: false, message: 'existingRequirements and userMessage are required.' });
     }
+    const sanitizedMessage = sanitizeText(userMessage);
+    const preCheckUnsupported = checkUnsupportedLocation('', sanitizedMessage);
+    if (preCheckUnsupported) {
+      return res.status(400).json({
+        success: false,
+        code: 'UNSUPPORTED_LOCATION',
+        unsupportedLocation: preCheckUnsupported,
+        message: UNSUPPORTED_LOCATION_MSG,
+      });
+    }
+
     const updatedRequirements = await aiService.refineRequirements(
       existingRequirements,
-      sanitizeText(userMessage)
+      sanitizedMessage
     );
+
+    const postCheckUnsupported = checkUnsupportedLocation(updatedRequirements.location);
+    if (postCheckUnsupported) {
+      return res.status(400).json({
+        success: false,
+        code: 'UNSUPPORTED_LOCATION',
+        unsupportedLocation: postCheckUnsupported,
+        message: UNSUPPORTED_LOCATION_MSG,
+      });
+    }
+    if (updatedRequirements.location) {
+      updatedRequirements.location =
+        normalizeSupportedLocation(updatedRequirements.location) || updatedRequirements.location;
+    }
     const matchedVenues = await venueRecommendationService.getMatchingVenues(updatedRequirements);
     const explanations = await aiService.generateRecommendationExplanations(
       matchedVenues.map(m => m.venue),

@@ -8,6 +8,7 @@ import HowItWorks from '../components/HowItWorks';
 import Testimonials from '../components/Testimonials';
 import CTASection from '../components/CTASection';
 import { getFeaturedVenues } from '../services/venueService';
+import { FadeInSection } from '../components/MotionPrimitives';
 
 export default function Home() {
   const [featuredVenues, setFeaturedVenues] = useState([]);
@@ -57,25 +58,25 @@ export default function Home() {
       <Categories />
 
       {/* Featured Venues Section */}
-      <section className="py-20 md:py-28 section-padding bg-ivory">
+      <section className="py-16 sm:py-20 md:py-28 section-padding bg-ivory">
         <div className="container-custom">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <FadeInSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-gold block mb-3">
                 Curated Collection (Demo Listings)
               </span>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-dark">
+              <h2 className="font-display heading-section font-bold text-dark">
                 Exceptional Venues, Extraordinary Moments
               </h2>
             </div>
             <Link
               to="/explore"
-              className="inline-flex items-center gap-2 text-primary font-semibold hover:text-gold transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-primary font-semibold hover:text-gold transition-colors shrink-0 min-h-[44px]"
             >
               View All Venues
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </FadeInSection>
 
           <VenueGrid venues={featuredVenues} loading={loading} error={error} />
         </div>
@@ -84,15 +85,15 @@ export default function Home() {
       <HowItWorks />
 
       {/* AI Event Planner CTA Section */}
-      <section className="py-16 md:py-20 section-padding bg-white">
+      <section className="py-14 sm:py-16 md:py-20 section-padding bg-white">
         <div className="container-custom">
-          <div className="bg-primary-dark rounded-3xl p-8 md:p-12 lg:p-14 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative overflow-hidden">
+          <FadeInSection className="bg-primary-dark rounded-3xl p-6 sm:p-8 md:p-12 lg:p-14 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8 relative overflow-hidden">
             <div className="max-w-2xl relative z-10">
               <div className="inline-flex items-center gap-2 bg-gold/20 text-gold px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
                 VenueVista AI
               </div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">
+              <h2 className="font-display heading-section font-bold mb-3">
                 Not sure where to start? Plan your event with AI
               </h2>
               <p className="text-white/75 text-base md:text-lg leading-relaxed">
@@ -101,13 +102,13 @@ export default function Home() {
             </div>
             <Link
               to="/ai-planner"
-              className="btn-gold inline-flex items-center gap-2.5 px-7 py-4 text-base font-semibold shrink-0 relative z-10"
+              className="btn-gold inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 text-base font-semibold shrink-0 relative z-10 w-full sm:w-auto min-h-[48px]"
             >
               <Sparkles className="w-5 h-5" />
               Try AI Event Planner
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </FadeInSection>
         </div>
       </section>
 

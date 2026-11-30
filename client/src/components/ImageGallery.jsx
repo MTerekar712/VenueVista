@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, Expand } from 'lucide-react';
 
 export default function ImageGallery({ images = [], venueName = 'Venue' }) {
@@ -71,7 +72,7 @@ export default function ImageGallery({ images = [], venueName = 'Venue' }) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-dark flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-dark flex items-center justify-center shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -79,7 +80,7 @@ export default function ImageGallery({ images = [], venueName = 'Venue' }) {
               type="button"
               onClick={handleNext}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-dark flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-dark flex items-center justify-center shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -89,7 +90,7 @@ export default function ImageGallery({ images = [], venueName = 'Venue' }) {
 
       {/* Thumbnails */}
       {galleryImages.length > 1 && (
-        <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
           {galleryImages.map((img, idx) => (
             <button
               key={idx}
@@ -113,56 +114,66 @@ export default function ImageGallery({ images = [], venueName = 'Venue' }) {
       )}
 
       {/* Lightbox Modal */}
-      {lightboxOpen && (
-        <div
-          onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
-        >
-          <button
-            type="button"
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             onClick={() => setLightboxOpen(false)}
-            aria-label="Close gallery"
-            className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+            className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
           >
-            <X className="w-6 h-6" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close gallery"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
 
-          {galleryImages.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous image"
-                className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
-              >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next image"
-                className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
-            </>
-          )}
+            {galleryImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous image"
+                  className="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next image"
+                  className="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </>
+            )}
 
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-w-5xl w-full max-h-[85vh] flex flex-col items-center"
-          >
-            <img
-              src={galleryImages[activeIndex]}
-              alt={`${venueName} - Photo ${activeIndex + 1}`}
-              className="max-h-[78vh] w-auto object-contain rounded-lg"
-            />
-            <p className="text-white/80 text-sm mt-3">
-              {venueName} &mdash; {activeIndex + 1} of {galleryImages.length}
-            </p>
-          </div>
-        </div>
-      )}
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-5xl w-full max-h-[85vh] flex flex-col items-center"
+            >
+              <img
+                src={galleryImages[activeIndex]}
+                alt={`${venueName} - Photo ${activeIndex + 1}`}
+                className="max-h-[75vh] w-auto object-contain rounded-lg"
+              />
+              <p className="text-white/80 text-sm mt-3">
+                {venueName} &mdash; {activeIndex + 1} of {galleryImages.length}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

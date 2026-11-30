@@ -13,6 +13,8 @@ const venues = [
     slug: 'the-grand-monarch',
     location: 'Bandra West',
     city: 'Mumbai',
+    latitude: 19.0596,
+    longitude: 72.8295,
     description:
       'A luxury banquet hall featuring exquisite crystal chandeliers, pristine marble floors, and opulent interiors that create an unforgettable ambiance. The Grand Monarch is the premier destination for grand celebrations in the heart of Bandra West, offering world-class hospitality and bespoke event planning services.',
     images: [
@@ -35,6 +37,8 @@ const venues = [
     slug: 'emerald-gardens',
     location: 'Alibaug',
     city: 'Mumbai',
+    latitude: 18.6414,
+    longitude: 72.8722,
     description:
       'A sprawling 3-acre garden venue featuring stunning water features, lush manicured lawns, and enchanting pathways lined with flowering plants. Emerald Gardens offers a magical open-air setting perfect for dream weddings and grand celebrations under the stars.',
     images: [
@@ -57,6 +61,8 @@ const venues = [
     slug: 'skyline-terrace',
     location: 'Andheri West',
     city: 'Mumbai',
+    latitude: 19.1364,
+    longitude: 72.8296,
     description:
       'A chic and contemporary rooftop venue offering stunning panoramic views of the Mumbai city skyline. Skyline Terrace combines modern aesthetics with open-air elegance, making it the perfect choice for sophisticated corporate events, milestone birthday parties, and exclusive cocktail evenings.',
     images: [
@@ -79,6 +85,8 @@ const venues = [
     slug: 'the-palms-resort-and-spa',
     location: 'Lonavala',
     city: 'Mumbai',
+    latitude: 18.7557,
+    longitude: 73.4091,
     description:
       'Nestled in the picturesque Sahyadri hills, The Palms Resort & Spa is a luxury destination resort surrounded by lush tropical greenery and breathtaking valley views. With world-class amenities including a helipad and full-service spa, it offers an unparalleled experience for destination weddings and corporate retreats.',
     images: [
@@ -100,7 +108,9 @@ const venues = [
     name: 'Crystal Banquets',
     slug: 'crystal-banquets',
     location: 'Thane West',
-    city: 'Mumbai',
+    city: 'Thane',
+    latitude: 19.2183,
+    longitude: 72.9781,
     description:
       'A contemporary banquet hall offering versatile event spaces that can be customized to suit any occasion. Crystal Banquets features modern interiors with elegant lighting, flexible seating arrangements, and a dedicated team to ensure every event is executed flawlessly.',
     images: [
@@ -121,7 +131,9 @@ const venues = [
     name: 'Azure Bay Convention Centre',
     slug: 'azure-bay-convention-centre',
     location: 'Navi Mumbai',
-    city: 'Mumbai',
+    city: 'Navi Mumbai',
+    latitude: 19.0330,
+    longitude: 73.0297,
     description:
       'A state-of-the-art convention centre located near the scenic waterfront of Navi Mumbai. Azure Bay features cutting-edge audiovisual technology, expansive exhibition halls, and modular event spaces designed to host everything from international conferences to grand wedding celebrations.',
     images: [
@@ -144,6 +156,8 @@ const venues = [
     slug: 'the-victorian-manor',
     location: 'Powai',
     city: 'Mumbai',
+    latitude: 19.1176,
+    longitude: 72.9060,
     description:
       'A heritage-style boutique hotel exuding colonial charm and old-world elegance. The Victorian Manor features antique furnishings, stained glass windows, and beautifully landscaped courtyards that transport guests to a bygone era of sophistication and grace.',
     images: [
@@ -165,6 +179,8 @@ const venues = [
     slug: 'sunset-point-lawn',
     location: 'Karjat',
     city: 'Mumbai',
+    latitude: 18.9107,
+    longitude: 73.3235,
     description:
       'A picturesque riverside farmhouse venue offering stunning mountain views and rustic open-air charm. Sunset Point Lawn is surrounded by nature, making it an idyllic setting for couples seeking an enchanting countryside wedding or a lively outdoor celebration.',
     images: [
@@ -187,6 +203,8 @@ const venues = [
     slug: 'regal-towers-banquet',
     location: 'Andheri East',
     city: 'Mumbai',
+    latitude: 19.1136,
+    longitude: 72.8697,
     description:
       'A modern banquet space located in a premium commercial tower in the bustling heart of Andheri East. Regal Towers Banquet offers sleek contemporary interiors, advanced AV equipment, and flexible floor plans perfect for corporate conferences, stylish weddings, and milestone celebrations.',
     images: [
@@ -208,6 +226,8 @@ const venues = [
     slug: 'ivory-coast-resort',
     location: 'Alibaug',
     city: 'Mumbai',
+    latitude: 18.6580,
+    longitude: 72.8650,
     description:
       'An exclusive beachfront resort offering private beach access and breathtaking Arabian Sea views. Ivory Coast Resort combines tropical luxury with impeccable service, featuring elegant outdoor pavilions, lush gardens, and world-class spa facilities for the ultimate destination event.',
     images: [
@@ -230,6 +250,10 @@ const venues = [
     slug: 'summit-rooftop-lounge',
     location: 'Bandra West',
     city: 'Mumbai',
+    latitude: 19.0607,
+    longitude: 72.8362,
+    latitude: 19.0596,
+    longitude: 72.8295,
     description:
       'An upscale rooftop venue perched high above Bandra West, offering panoramic views of the Arabian Sea and the iconic Bandra-Worli Sea Link. Summit Rooftop Lounge is the city\'s most sought-after address for intimate celebrations, chic cocktail parties, and exclusive corporate gatherings.',
     images: [
@@ -251,6 +275,8 @@ const venues = [
     slug: 'heritage-grand-hotel',
     location: 'Juhu',
     city: 'Mumbai',
+    latitude: 19.0988,
+    longitude: 72.8264,
     description:
       'A classic 5-star hotel renowned for its heritage architecture, grand ballrooms, and impeccable butler service. Heritage Grand Hotel has been the preferred venue for Mumbai\'s most prestigious weddings, galas, and corporate events for decades, offering an unmatched legacy of luxury and elegance.',
     images: [
@@ -272,7 +298,9 @@ const venues = [
     name: 'Meadows Celebration Lawn',
     slug: 'meadows-celebration-lawn',
     location: 'Panvel',
-    city: 'Mumbai',
+    city: 'Navi Mumbai',
+    latitude: 18.9894,
+    longitude: 73.1175,
     description:
       'A spacious green celebration lawn ideal for large outdoor events and grand gatherings. Meadows Celebration Lawn offers wide open spaces surrounded by mature trees, providing a natural and serene backdrop for weddings, community events, and corporate team-building activities at an accessible price point.',
     images: [
@@ -294,6 +322,8 @@ const venues = [
     slug: 'metro-convention-hall',
     location: 'Goregaon',
     city: 'Mumbai',
+    latitude: 19.1663,
+    longitude: 72.8526,
     description:
       'A versatile and expansive convention hall strategically located near the Bombay Exhibition Centre in Goregaon. Metro Convention Hall features modular spaces, professional-grade staging, and full logistical support, making it the go-to venue for trade shows, exhibitions, large-scale conferences, and grand weddings.',
     images: [
@@ -316,6 +346,8 @@ const venues = [
     slug: 'the-orchid-pavilion',
     location: 'Mulund',
     city: 'Mumbai',
+    latitude: 19.1726,
+    longitude: 72.9565,
     description:
       'An elegant banquet hall distinguished by its stunning indoor garden atrium filled with orchids and tropical plants. The Orchid Pavilion offers a unique blend of indoor comfort and garden-like beauty, creating a serene and visually captivating setting for weddings, engagements, and intimate celebrations.',
     images: [

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Sparkles, Calendar, Users, Wallet, MapPin, Building2, ChevronDown } from 'lucide-react';
+import { Sparkles, Calendar, Users, Wallet, MapPin, Building2, ChevronDown, AlertCircle } from 'lucide-react';
+import { REGION_GROUPS, detectUnsupportedLocationInText, isSupportedLocation } from '../../data/mumbaiRegions';
 
 const EVENT_TYPES = [
   { value: 'wedding', label: 'Wedding' },
@@ -22,11 +23,6 @@ const VENUE_TYPES = [
   { value: 'other', label: 'Other' },
 ];
 
-const LOCATIONS = [
-  'Mumbai', 'Navi Mumbai', 'Thane', 'Pune', 'Delhi', 'Gurgaon',
-  'Noida', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Ahmedabad',
-];
-
 const AMENITIES = [
   'Parking', 'Catering', 'Decoration', 'AC', 'Outdoor Space', 'DJ', 'Wi-Fi', 'Bridal Room',
   'Swimming Pool', 'Lawn', 'Stage', 'Dance Floor',
@@ -43,8 +39,10 @@ export default function EventInputForm({ onSubmit, loading }) {
     amenities: [],
   });
   const [userInput, setUserInput] = useState('');
+  const [locationError, setLocationError] = useState('');
 
   const handleField = (field, value) => {
+    if (field === 'location') setLocationError('');
     setStructuredFields(prev => ({ ...prev, [field]: value }));
   };
 
@@ -62,6 +60,14 @@ export default function EventInputForm({ onSubmit, loading }) {
     if (!userInput.trim() && !structuredFields.eventType) {
       return;
     }
+    const unsupportedInPrompt = detectUnsupportedLocationInText(userInput);
+    if (unsupportedInPrompt && !isSupportedLocation(userInput) && !structuredFields.location) {
+      setLocationError(
+        `"${unsupportedInPrompt}" is outside our current service area. VenueVista AI Planner currently supports Mumbai, Navi Mumbai, and Thane only.`
+      );
+      return;
+    }
+    setLocationError('');
     onSubmit({ userInput, structuredFields });
   };
 
@@ -95,19 +101,28 @@ export default function EventInputForm({ onSubmit, loading }) {
           options={[{ value: '', label: 'Select Event Type' }, ...EVENT_TYPES]}
         />
         <div>
-          <label className="block text-sm font-medium text-dark mb-1.5">Location / City</label>
+          <label className="block text-sm font-medium text-dark mb-1.5">Location (Mumbai Region)</label>
           <div className="relative">
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" />
             <select
               value={structuredFields.location}
               onChange={e => handleField('location', e.target.value)}
-              className="w-full pl-9 pr-8 py-2.5 border border-gray-200 rounded-lg text-sm text-dark bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+              className="w-full pl-9 pr-8 py-2.5 border border-gray-200 rounded-lg text-sm text-dark bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary min-h-[44px]"
             >
-              <option value="">Any Location</option>
-              {LOCATIONS.map(l => <option key={l} value={l}>{l}</option>)}
+              <option value="">All Supported Regions (Mumbai, Navi Mumbai &amp; Thane)</option>
+              {REGION_GROUPS.map((group) => (
+                <optgroup key={group.region} label={group.region}>
+                  {group.areas.map((area) => (
+                    <option key={area} value={area}>
+                      {area === group.region ? `All ${group.region}` : area}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
             </select>
             <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" />
           </div>
+          <p className="text-[11px] text-muted mt-1">Available in Mumbai, Navi Mumbai &amp; Thane only.</p>
         </div>
         <div>
           <label className="block text-sm font-medium text-dark mb-1.5">Event Date</label>
@@ -187,12 +202,22 @@ export default function EventInputForm({ onSubmit, loading }) {
         </label>
         <textarea
           value={userInput}
-          onChange={e => setUserInput(e.target.value)}
+          onChange={e => {
+            setUserInput(e.target.value);
+            if (locationError) setLocationError('');
+          }}
           rows={4}
           placeholder={`e.g. "I'm planning a wedding in Navi Mumbai for 250 guests. My budget is ₹5 lakh. I want an outdoor venue with parking, catering, and decoration. The wedding will be in February."`}
           className="w-full px-4 py-3 border border-gray-200 rounded-lg text-sm text-dark placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary resize-none"
         />
       </div>
+
+      {locationError && (
+        <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+          <span>{locationError}</span>
+        </div>
+      )}
 
       <button
         type="submit"

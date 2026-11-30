@@ -33,7 +33,7 @@ export default function Contact() {
           <span className="text-xs font-semibold uppercase tracking-widest text-gold block mb-2">
             Enquiries &amp; Support
           </span>
-          <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-dark mb-4">
+          <h1 className="heading-page font-bold text-dark mb-4">
             Get in Touch
           </h1>
           <p className="text-muted text-base md:text-lg">

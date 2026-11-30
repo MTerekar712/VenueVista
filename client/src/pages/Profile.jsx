@@ -226,7 +226,7 @@ export default function Profile() {
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                        className="w-full min-h-[44px] pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                         required
                       />
                     </div>
@@ -239,7 +239,7 @@ export default function Profile() {
                         type="email"
                         value={user?.email || ''}
                         disabled
-                        className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 text-muted cursor-not-allowed"
+                        className="w-full min-h-[44px] pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 text-muted cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -252,14 +252,14 @@ export default function Profile() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                        className="w-full min-h-[44px] pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                       />
                     </div>
                   </div>
                   <button
                     type="submit"
                     disabled={savingProfile}
-                    className="btn-primary py-2.5 px-6 text-sm disabled:opacity-60"
+                    className="btn-primary min-h-[44px] py-2.5 px-6 text-sm disabled:opacity-60"
                   >
                     {savingProfile ? 'Saving…' : 'Save Changes'}
                   </button>
@@ -300,18 +300,18 @@ export default function Profile() {
                       <p className="text-sm font-medium text-dark">
                         Add a password to also sign in with email & password:
                       </p>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <input
                           type="password"
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
                           placeholder="New password (min 6 chars)"
-                          className="flex-grow px-3.5 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                          className="flex-grow min-h-[44px] px-3.5 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
                         />
                         <button
                           type="submit"
                           disabled={savingPassword}
-                          className="btn-primary py-2 px-4 text-sm shrink-0 disabled:opacity-60"
+                          className="btn-primary min-h-[44px] py-2 px-4 text-sm shrink-0 disabled:opacity-60"
                         >
                           {savingPassword ? 'Saving…' : 'Set Password'}
                         </button>

@@ -6,9 +6,39 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-ivory text-dark antialiased transition-colors duration-300 dark:bg-[#111715] dark:text-[#F3F1EC];
+    overflow-x: hidden;
+    line-height: 1.6;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+  button, input, select, textarea {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .heading-hero {
+    font-size: clamp(2.15rem, 5vw, 4.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .heading-section {
+    font-size: clamp(1.7rem, 3.4vw, 2.85rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+  .heading-page {
+    font-size: clamp(1.85rem, 4vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
 }
 

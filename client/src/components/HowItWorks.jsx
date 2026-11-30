@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, SlidersHorizontal, Send } from 'lucide-react';
+import { FadeInSection, StaggerContainer, StaggerItem } from './MotionPrimitives';
 
 const steps = [
   {
@@ -27,27 +28,27 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-20 md:py-28 section-padding bg-white">
+    <section className="py-16 sm:py-20 md:py-28 section-padding bg-white">
       <div className="container-custom">
-        <div className="text-center mb-16">
+        <FadeInSection className="text-center mb-12 sm:mb-16">
           <span className="text-xs font-semibold uppercase tracking-widest text-gold block mb-3">
             Simple Process
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-dark mb-4">
+          <h2 className="font-display heading-section font-bold text-dark mb-4">
             Plan Your Event in Three Simple Steps
           </h2>
-          <p className="text-muted text-lg max-w-2xl mx-auto">
+          <p className="text-muted text-base sm:text-lg max-w-2xl mx-auto">
             From initial inspiration to sending your booking enquiry, we make venue discovery effortless.
           </p>
-        </div>
+        </FadeInSection>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative">
           {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <div
+              <StaggerItem
                 key={step.number}
-                className="relative bg-ivory rounded-2xl p-8 border border-gray-100 hover:shadow-lg transition-all duration-300 group"
+                className="relative bg-ivory rounded-2xl p-6 sm:p-8 border border-gray-100 hover:shadow-lg transition-all duration-300 group"
               >
                 <div className="flex items-center justify-between mb-6">
                   <div className="w-14 h-14 rounded-xl bg-primary text-white flex items-center justify-center group-hover:bg-gold transition-colors duration-300">
@@ -63,10 +64,10 @@ export default function HowItWorks() {
                 <p className="text-muted leading-relaxed text-sm md:text-base">
                   {step.description}
                 </p>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

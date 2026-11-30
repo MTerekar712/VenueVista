@@ -5,6 +5,10 @@
  */
 
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+const {
+  normalizeSupportedLocation,
+  detectUnsupportedLocationInText,
+} = require('../utils/mumbaiRegions');
 
 const MODEL_NAME = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
@@ -235,9 +239,20 @@ Respond ONLY with the full updated requirements JSON (same schema as input):
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
 function buildFallbackRequirements(structuredFields, userInput) {
+  let detectedLocation = structuredFields.location || '';
+  if (!detectedLocation && userInput) {
+    const supported = normalizeSupportedLocation(userInput);
+    if (supported) {
+      detectedLocation = supported;
+    } else {
+      const unsupported = detectUnsupportedLocationInText(userInput);
+      if (unsupported) detectedLocation = unsupported;
+    }
+  }
+
   return {
     eventType: structuredFields.eventType || 'other',
-    location: structuredFields.location || '',
+    location: detectedLocation,
     eventDate: structuredFields.eventDate || null,
     guestCount: structuredFields.guestCount ? Number(structuredFields.guestCount) : null,
     budget: structuredFields.budget ? Number(structuredFields.budget) : null,
