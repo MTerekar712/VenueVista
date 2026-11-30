@@ -51,10 +51,19 @@ const enquirySchema = new mongoose.Schema({
   status: {
     type: String,
     enum: {
-      values: ['pending', 'contacted', 'confirmed', 'cancelled'],
+      values: ['pending', 'contacted', 'confirmed', 'rejected', 'cancelled'],
       message: '{VALUE} is not a valid status',
     },
     default: 'pending',
+  },
+  adminNotes: {
+    type: String,
+    trim: true,
+    default: '',
+  },
+  updatedAt: {
+    type: Date,
+    default: Date.now,
   },
   createdAt: {
     type: Date,

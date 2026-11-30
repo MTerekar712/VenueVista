@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "seed": "node seed/seedData.js"
+    "seed": "node seed/seedData.js",
+    "create-admin": "node scripts/createAdmin.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

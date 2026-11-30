@@ -248,11 +248,11 @@ export default function Navbar() {
                     </Link>
                     {user?.role === 'admin' && (
                       <Link
-                        to="/admin/analytics"
+                        to="/admin"
                         className="flex items-center gap-2 px-4 py-2.5 text-sm text-dark hover:bg-sage transition-colors"
                       >
                         <BarChart3 className="w-4 h-4 text-gold" />
-                        Analytics Dashboard
+                        Admin Dashboard
                       </Link>
                     )}
                     <button
@@ -445,12 +445,12 @@ export default function Navbar() {
                     </Link>
                     {user?.role === 'admin' && (
                       <Link
-                        to="/admin/analytics"
+                        to="/admin"
                         onClick={() => setMobileOpen(false)}
                         className="mobile-nav-item min-h-[44px] px-4 py-3 rounded-xl text-[#F7F5F0] hover:bg-[#2A5243] hover:text-gold transition-colors font-medium flex items-center gap-2.5"
                       >
                         <BarChart3 className="w-4 h-4 text-gold shrink-0" />
-                        <span>Analytics Dashboard</span>
+                        <span>Admin Dashboard</span>
                       </Link>
                     )}
                     <button

@@ -10,6 +10,8 @@ const enquiryRoutes = require('./routes/enquiryRoutes');
 const aiPlannerRoutes = require('./routes/aiPlannerRoutes');
 const authRoutes = require('./routes/authRoutes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
+const queryRoutes = require('./routes/queryRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 dotenv.config();
 
@@ -59,6 +61,10 @@ app.use('/api/auth', authRoutes);
 app.use('/auth', authRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/analytics', analyticsRoutes);
+app.use('/api/queries', queryRoutes);
+app.use('/queries', queryRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/admin', adminRoutes);
 
 app.use(errorHandler);
 

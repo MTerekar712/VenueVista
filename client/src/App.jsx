@@ -20,12 +20,14 @@ import AiPlanner from './pages/AiPlanner';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Profile from './pages/Profile';
+import AdminDashboard from './pages/AdminDashboard';
 import AdminAnalytics from './pages/AdminAnalytics';
 import NotFound from './pages/NotFound';
 
 function AppContent() {
   const { theme } = useTheme();
   const location = useLocation();
+  const isAdminWorkspace = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
 
   useEffect(() => {
     // VenueDetails tracks its own venue_view with venueId & venueName
@@ -39,7 +41,7 @@ function AppContent() {
       <AuthProvider>
         <FavoritesProvider>
           <ScrollToTop />
-          <Navbar />
+          {!isAdminWorkspace && <Navbar />}
           <main className="min-h-screen overflow-x-hidden">
             <AnimatePresence mode="wait">
               <Routes location={location} key={location.pathname}>
@@ -60,6 +62,14 @@ function AppContent() {
                   }
                 />
                 <Route
+                  path="/admin"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <AdminDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
                   path="/admin/analytics"
                   element={
                     <ProtectedRoute requireAdmin>
@@ -71,7 +81,7 @@ function AppContent() {
               </Routes>
             </AnimatePresence>
           </main>
-          <Footer />
+          {!isAdminWorkspace && <Footer />}
           <Toaster
             theme={theme}
             position="top-right"

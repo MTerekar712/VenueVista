@@ -32,6 +32,7 @@ function sanitizeUser(user) {
     phone: user.phone || '',
     profilePicture: user.profilePicture || '',
     role: user.role,
+    isActive: user.isActive !== false,
     authProvider: user.authProvider,
     authProviders: user.authProviders || [],
     hasPassword: Boolean(user.passwordHash || (user.authProviders && user.authProviders.includes('local'))),
@@ -171,6 +172,13 @@ async function login(req, res) {
       return res.status(401).json({ success: false, message: 'Invalid email or password.' });
     }
 
+    if (user.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: 'Your account has been disabled. Please contact support.',
+      });
+    }
+
     if (!user.passwordHash) {
       return res.status(401).json({
         success: false,
@@ -209,6 +217,12 @@ async function googleAuth(req, res) {
     );
 
     if (user) {
+      if (user.isActive === false) {
+        return res.status(403).json({
+          success: false,
+          message: 'Your account has been disabled. Please contact support.',
+        });
+      }
       if (!user.profilePicture && verified.picture) {
         user.profilePicture = verified.picture;
         await user.save();

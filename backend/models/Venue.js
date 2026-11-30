@@ -20,6 +20,11 @@ const venueSchema = new mongoose.Schema({
     required: [true, 'City is required'],
     default: 'Mumbai',
   },
+  address: {
+    type: String,
+    trim: true,
+    default: '',
+  },
   latitude: {
     type: Number,
     min: [-90, 'Latitude must be between -90 and 90'],
@@ -64,9 +69,33 @@ const venueSchema = new mongoose.Schema({
     type: Number,
     required: [true, 'Starting price is required'],
   },
+  priceDescription: {
+    type: String,
+    trim: true,
+    default: '',
+  },
   amenities: {
     type: [String],
     default: [],
+  },
+  parkingAvailable: {
+    type: Boolean,
+    default: true,
+  },
+  spaceType: {
+    type: String,
+    enum: ['Indoor', 'Outdoor', 'Both'],
+    default: 'Both',
+  },
+  contactPhone: {
+    type: String,
+    trim: true,
+    default: '',
+  },
+  contactEmail: {
+    type: String,
+    trim: true,
+    default: '',
   },
   rating: {
     type: Number,
@@ -101,6 +130,11 @@ const venueSchema = new mongoose.Schema({
   featured: {
     type: Boolean,
     default: false,
+  },
+  status: {
+    type: String,
+    enum: ['active', 'inactive'],
+    default: 'active',
   },
   createdAt: {
     type: Date,

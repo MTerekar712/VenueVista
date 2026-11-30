@@ -39,6 +39,13 @@ async function protect(req, res, next) {
       });
     }
 
+    if (user.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: 'Your account has been disabled. Please contact support.',
+      });
+    }
+
     req.user = user;
     next();
   } catch (err) {
@@ -58,8 +65,8 @@ async function optionalAuth(req, res, next) {
     if (!token) return next();
 
     const decoded = jwt.verify(token, getJwtSecret());
-    const user = await User.findById(decoded.id).select('_id name email');
-    if (user) {
+    const user = await User.findById(decoded.id).select('_id name email role isActive');
+    if (user && user.isActive !== false) {
       req.user = user;
     }
   } catch {

@@ -20,7 +20,7 @@ function calculateDistanceKm(lat1, lon1, lat2, lon2) {
 
 const getVenues = async (req, res, next) => {
   try {
-    const filter = {};
+    const filter = { status: { $ne: 'inactive' } };
 
     const hasLat = req.query.lat !== undefined && req.query.lat !== '';
     const hasLng = req.query.lng !== undefined && req.query.lng !== '';
@@ -165,12 +165,12 @@ const getVenues = async (req, res, next) => {
 
 const getFeaturedVenues = async (req, res, next) => {
   try {
-    // Try featured venues first
-    let venues = await Venue.find({ featured: true }).limit(6).sort({ rating: -1 });
+    // Try featured active venues first
+    let venues = await Venue.find({ featured: true, status: { $ne: 'inactive' } }).limit(6).sort({ rating: -1 });
 
-    // Fallback: if no featured venues exist in DB, return top-rated venues
+    // Fallback: if no featured venues exist in DB, return top-rated active venues
     if (!venues || venues.length === 0) {
-      venues = await Venue.find({}).limit(6).sort({ rating: -1 });
+      venues = await Venue.find({ status: { $ne: 'inactive' } }).limit(6).sort({ rating: -1 });
     }
 
     res.status(200).json({
@@ -185,7 +185,7 @@ const getFeaturedVenues = async (req, res, next) => {
 
 const getVenueById = async (req, res, next) => {
   try {
-    const venue = await Venue.findById(req.params.id);
+    const venue = await Venue.findOne({ _id: req.params.id, status: { $ne: 'inactive' } });
 
     if (!venue) {
       return res.status(404).json({
@@ -205,7 +205,7 @@ const getVenueById = async (req, res, next) => {
 
 const getVenueBySlug = async (req, res, next) => {
   try {
-    const venue = await Venue.findOne({ slug: req.params.slug });
+    const venue = await Venue.findOne({ slug: req.params.slug, status: { $ne: 'inactive' } });
 
     if (!venue) {
       return res.status(404).json({
@@ -225,7 +225,7 @@ const getVenueBySlug = async (req, res, next) => {
 
 const getVenueGoogleRating = async (req, res, next) => {
   try {
-    const venue = await Venue.findById(req.params.id);
+    const venue = await Venue.findOne({ _id: req.params.id, status: { $ne: 'inactive' } });
     if (!venue) {
       return res.status(404).json({
         success: false,
