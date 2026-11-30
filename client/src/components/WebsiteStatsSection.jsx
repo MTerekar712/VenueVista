@@ -1,14 +1,12 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Eye, Users, UserCheck, Building2, CalendarCheck } from 'lucide-react';
+import { Eye, UserCheck, Building2 } from 'lucide-react';
 import { getPublicStats } from '../services/analyticsService';
 import { animateCounterOnScroll } from '../utils/gsapAnimations';
 
 const STAT_ITEMS = [
   { key: 'totalVisits', label: 'Website Visits', icon: Eye },
-  { key: 'uniqueVisitors', label: 'Unique Visitors', icon: Users },
   { key: 'registeredUsers', label: 'Registered Users', icon: UserCheck },
   { key: 'totalVenues', label: 'Curated Venues', icon: Building2 },
-  { key: 'totalEnquiries', label: 'Enquiries Submitted', icon: CalendarCheck },
 ];
 
 function StatCounter({ value }) {
@@ -69,7 +67,7 @@ export default function WebsiteStatsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 gsap-stagger-grid">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto gsap-stagger-grid">
           {STAT_ITEMS.map((item) => {
             const Icon = item.icon;
             const val = Number(stats[item.key] ?? 0);
