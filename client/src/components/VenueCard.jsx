@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { MapPin, Users, Star, Heart, Navigation } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
 import { formatPrice } from '../utils/validation';
+import { getVenueCoverImage, handleVenueImageError } from '../utils/venueImages';
 import GoogleRatingBadge from './GoogleRatingBadge';
 
 export default function VenueCard({ venue }) {
@@ -21,10 +22,7 @@ export default function VenueCard({ venue }) {
     }
   };
 
-  const mainImage =
-    venue.images && venue.images.length > 0
-      ? venue.images[0]
-      : 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600';
+  const mainImage = getVenueCoverImage(venue);
 
   const hasDistance = typeof venue.distanceKm === 'number' && Number.isFinite(venue.distanceKm);
 
@@ -34,10 +32,11 @@ export default function VenueCard({ venue }) {
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col border border-gray-100/70"
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
         <img
           src={mainImage}
           alt={venue.name}
+          onError={(e) => handleVenueImageError(e, venue.venueType)}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />

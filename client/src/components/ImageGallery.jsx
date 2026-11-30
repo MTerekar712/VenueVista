@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, Expand } from 'lucide-react';
+import { getCategoryFallbackImage, handleVenueImageError } from '../utils/venueImages';
 
-export default function ImageGallery({ images = [], venueName = 'Venue' }) {
+export default function ImageGallery({ images = [], venueName = 'Venue', venueType }) {
   const galleryImages =
     images.length > 0
       ? images
-      : ['https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200'];
+      : [getCategoryFallbackImage(venueType)];
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -50,6 +51,7 @@ export default function ImageGallery({ images = [], venueName = 'Venue' }) {
         <img
           src={galleryImages[activeIndex]}
           alt={`${venueName} - Photo ${activeIndex + 1}`}
+          onError={(e) => handleVenueImageError(e, venueType)}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
@@ -104,6 +106,7 @@ export default function ImageGallery({ images = [], venueName = 'Venue' }) {
               <img
                 src={img}
                 alt={`${venueName} thumbnail ${idx + 1}`}
+                onError={(e) => handleVenueImageError(e, venueType)}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -164,6 +167,7 @@ export default function ImageGallery({ images = [], venueName = 'Venue' }) {
               <img
                 src={galleryImages[activeIndex]}
                 alt={`${venueName} - Photo ${activeIndex + 1}`}
+                onError={(e) => handleVenueImageError(e, venueType)}
                 className="max-h-[75vh] w-auto object-contain rounded-lg"
               />
               <p className="text-white/80 text-sm mt-3">

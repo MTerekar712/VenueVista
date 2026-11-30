@@ -25,6 +25,7 @@ import {
 } from '../../services/adminService';
 import { formatPrice } from '../../utils/validation';
 import ConfirmModal from './ConfirmModal';
+import { getVenueCoverImage, handleVenueImageError } from '../../utils/venueImages';
 
 const VENUE_TYPES = ['Banquet Hall', 'Resort', 'Lawn/Farmhouse', 'Hotel', 'Rooftop', 'Convention Centre'];
 const EVENT_TYPE_OPTIONS = [
@@ -383,9 +384,10 @@ export default function AdminVenues({ onStatsChanged }) {
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3">
                             <img
-                              src={v.images?.[0] || 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=200'}
+                              src={getVenueCoverImage(v)}
                               alt={v.name}
                               className="w-12 h-10 rounded-lg object-cover shrink-0 bg-gray-100"
+                              onError={e => handleVenueImageError(e, v.venueType)}
                             />
                             <div className="min-w-0">
                               <p className="font-semibold text-dark truncate max-w-[180px]">{v.name}</p>
@@ -488,9 +490,10 @@ export default function AdminVenues({ onStatsChanged }) {
                   <div key={v._id} className="p-4 space-y-3">
                     <div className="flex items-start gap-3">
                       <img
-                        src={v.images?.[0] || 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=200'}
+                        src={getVenueCoverImage(v)}
                         alt={v.name}
                         className="w-16 h-16 rounded-xl object-cover shrink-0 bg-gray-100"
+                        onError={e => handleVenueImageError(e, v.venueType)}
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
@@ -953,6 +956,7 @@ export default function AdminVenues({ onStatsChanged }) {
                   src={viewingVenue.images[0]}
                   alt={viewingVenue.name}
                   className="w-full h-52 object-cover rounded-xl"
+                  onError={e => handleVenueImageError(e, viewingVenue.venueType)}
                 />
               )}
               <div className="grid grid-cols-2 gap-3 text-xs bg-ivory p-4 rounded-xl">

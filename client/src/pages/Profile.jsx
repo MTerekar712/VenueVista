@@ -20,6 +20,7 @@ import { useAuth } from '../context/AuthContext';
 import { fetchMyEnquiries } from '../services/authService';
 import { formatPrice, formatDate } from '../utils/validation';
 import GoogleAuthButton from '../components/auth/GoogleAuthButton';
+import { getVenueCoverImage, handleVenueImageError } from '../utils/venueImages';
 
 const TABS = [
   { id: 'overview', label: 'Profile & Security', icon: User },
@@ -341,9 +342,10 @@ export default function Profile() {
                     {user.savedVenues.map((v) => (
                       <div key={v._id} className="border border-gray-100 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col">
                         <img
-                          src={v.images?.[0] || 'https://images.unsplash.com/photo-1519167758481-83f29c0f6ae2?w=600&auto=format&fit=crop'}
+                          src={getVenueCoverImage(v)}
                           alt={v.name}
                           className="h-44 w-full object-cover"
+                          onError={e => handleVenueImageError(e, v.venueType)}
                         />
                         <div className="p-4 flex flex-col flex-grow">
                           <h3 className="font-display font-bold text-dark text-lg mb-1">{v.name}</h3>

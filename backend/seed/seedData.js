@@ -18,10 +18,10 @@ const venues = [
     description:
       'A luxury banquet hall featuring exquisite crystal chandeliers, pristine marble floors, and opulent interiors that create an unforgettable ambiance. The Grand Monarch is the premier destination for grand celebrations in the heart of Bandra West, offering world-class hospitality and bespoke event planning services.',
     images: [
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800',
-      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800',
-      'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=800',
-      'https://images.unsplash.com/photo-1529543544282-ea3407407e68?w=800',
+      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1791791759125-921a90203790?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1783314867628-220ab03cac99?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Corporate Event', 'Reception'],
     venueType: 'Banquet Hall',
@@ -42,10 +42,10 @@ const venues = [
     description:
       'A sprawling 3-acre garden venue featuring stunning water features, lush manicured lawns, and enchanting pathways lined with flowering plants. Emerald Gardens offers a magical open-air setting perfect for dream weddings and grand celebrations under the stars.',
     images: [
-      'https://images.unsplash.com/photo-1510076857177-7470076d4098?w=800',
-      'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800',
-      'https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=800',
-      'https://images.unsplash.com/photo-1431540015899-9b4e05eb0048?w=800',
+      'https://images.unsplash.com/photo-1510076857177-7470076d4098?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1695151838136-97e47e9abaaf?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1778842893922-5635dbde6c82?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1762216444265-a675abbb48dd?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Birthday Party', 'Private Celebration'],
     venueType: 'Lawn/Farmhouse',
@@ -66,10 +66,10 @@ const venues = [
     description:
       'A chic and contemporary rooftop venue offering stunning panoramic views of the Mumbai city skyline. Skyline Terrace combines modern aesthetics with open-air elegance, making it the perfect choice for sophisticated corporate events, milestone birthday parties, and exclusive cocktail evenings.',
     images: [
-      'https://images.unsplash.com/photo-1478146059778-26028b07395a?w=800',
-      'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800',
-      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800',
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
+      'https://images.unsplash.com/photo-1478146059778-26028b07395a?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1573047330199-9a915400744f?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1770021601385-af0bf0136762?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1775733923991-e7223f9f44bc?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Corporate Event', 'Birthday Party', 'Private Celebration', 'Cocktail Party'],
     venueType: 'Rooftop',
@@ -90,10 +90,10 @@ const venues = [
     description:
       'Nestled in the picturesque Sahyadri hills, The Palms Resort & Spa is a luxury destination resort surrounded by lush tropical greenery and breathtaking valley views. With world-class amenities including a helipad and full-service spa, it offers an unparalleled experience for destination weddings and corporate retreats.',
     images: [
-      'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800',
-      'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800',
-      'https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=800',
+      'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1776761731069-f0c931ae5c63?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1776761731008-7282c41020e7?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Corporate Event', 'Conference'],
     venueType: 'Resort',
@@ -114,9 +114,10 @@ const venues = [
     description:
       'A contemporary banquet hall offering versatile event spaces that can be customized to suit any occasion. Crystal Banquets features modern interiors with elegant lighting, flexible seating arrangements, and a dedicated team to ensure every event is executed flawlessly.',
     images: [
-      'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=800',
-      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800',
-      'https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=800',
+      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1779308936221-89739e035a53?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1768851142332-75f3d1b47452?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1780542900375-0cf459e38fbb?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Birthday Party', 'Corporate Event', 'Reception'],
     venueType: 'Banquet Hall',
@@ -137,10 +138,10 @@ const venues = [
     description:
       'A state-of-the-art convention centre located near the scenic waterfront of Navi Mumbai. Azure Bay features cutting-edge audiovisual technology, expansive exhibition halls, and modular event spaces designed to host everything from international conferences to grand wedding celebrations.',
     images: [
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
-      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800',
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800',
-      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800',
+      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1773829020694-413e879d2957?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1778876091112-f7e985acdb01?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1775314054195-85f31de0c944?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Conference', 'Corporate Event', 'Exhibition', 'Wedding'],
     venueType: 'Convention Centre',
@@ -161,9 +162,10 @@ const venues = [
     description:
       'A heritage-style boutique hotel exuding colonial charm and old-world elegance. The Victorian Manor features antique furnishings, stained glass windows, and beautifully landscaped courtyards that transport guests to a bygone era of sophistication and grace.',
     images: [
-      'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800',
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800',
-      'https://images.unsplash.com/photo-1529543544282-ea3407407e68?w=800',
+      'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1719131406828-bd2e3235584f?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1677129667171-92abd8740fa3?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1766164416026-1a823688d106?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Private Celebration', 'Birthday Party'],
     venueType: 'Hotel',
@@ -184,10 +186,10 @@ const venues = [
     description:
       'A picturesque riverside farmhouse venue offering stunning mountain views and rustic open-air charm. Sunset Point Lawn is surrounded by nature, making it an idyllic setting for couples seeking an enchanting countryside wedding or a lively outdoor celebration.',
     images: [
-      'https://images.unsplash.com/photo-1431540015899-9b4e05eb0048?w=800',
-      'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800',
-      'https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=800',
-      'https://images.unsplash.com/photo-1510076857177-7470076d4098?w=800',
+      'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1780888207019-dd9121069a81?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1770824906466-6254ca2cdc14?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1787237819544-39f0d4dac2b1?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Birthday Party', 'Private Celebration'],
     venueType: 'Lawn/Farmhouse',
@@ -208,9 +210,10 @@ const venues = [
     description:
       'A modern banquet space located in a premium commercial tower in the bustling heart of Andheri East. Regal Towers Banquet offers sleek contemporary interiors, advanced AV equipment, and flexible floor plans perfect for corporate conferences, stylish weddings, and milestone celebrations.',
     images: [
-      'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=800',
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
-      'https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=800',
+      'https://images.unsplash.com/photo-1775918427144-51f0bf53f8c4?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1765947384834-3bdcffcaffff?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1762765684665-6b6855bb6fe6?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1715782414430-e1f0f4df354e?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Corporate Event', 'Conference', 'Birthday Party'],
     venueType: 'Banquet Hall',
@@ -231,10 +234,10 @@ const venues = [
     description:
       'An exclusive beachfront resort offering private beach access and breathtaking Arabian Sea views. Ivory Coast Resort combines tropical luxury with impeccable service, featuring elegant outdoor pavilions, lush gardens, and world-class spa facilities for the ultimate destination event.',
     images: [
-      'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800',
-      'https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=800',
-      'https://images.unsplash.com/photo-1431540015899-9b4e05eb0048?w=800',
+      'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1769149255670-aa0ad6428dd6?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1783599677025-be14dfdc73d7?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1776763255458-6200750f3930?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Corporate Event', 'Private Celebration'],
     venueType: 'Resort',
@@ -257,9 +260,10 @@ const venues = [
     description:
       'An upscale rooftop venue perched high above Bandra West, offering panoramic views of the Arabian Sea and the iconic Bandra-Worli Sea Link. Summit Rooftop Lounge is the city\'s most sought-after address for intimate celebrations, chic cocktail parties, and exclusive corporate gatherings.',
     images: [
-      'https://images.unsplash.com/photo-1478146059778-26028b07395a?w=800',
-      'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800',
-      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800',
+      'https://images.unsplash.com/photo-1493246318656-5bfd4cfb29b8?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1785129495553-fcd3c2314d19?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1785486250446-b048054c8484?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1563138216-8ff2e182ccbd?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Birthday Party', 'Private Celebration', 'Cocktail Party', 'Corporate Event'],
     venueType: 'Rooftop',
@@ -280,10 +284,10 @@ const venues = [
     description:
       'A classic 5-star hotel renowned for its heritage architecture, grand ballrooms, and impeccable butler service. Heritage Grand Hotel has been the preferred venue for Mumbai\'s most prestigious weddings, galas, and corporate events for decades, offering an unmatched legacy of luxury and elegance.',
     images: [
-      'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800',
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800',
-      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800',
-      'https://images.unsplash.com/photo-1529543544282-ea3407407e68?w=800',
+      'https://images.unsplash.com/photo-1775346098928-cab0ac41b9a2?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1758193783649-13371d7fb8dd?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1675247488725-22d1b78e75db?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1775447665921-87fb172bf115?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Corporate Event', 'Conference', 'Reception', 'Gala'],
     venueType: 'Hotel',
@@ -304,9 +308,10 @@ const venues = [
     description:
       'A spacious green celebration lawn ideal for large outdoor events and grand gatherings. Meadows Celebration Lawn offers wide open spaces surrounded by mature trees, providing a natural and serene backdrop for weddings, community events, and corporate team-building activities at an accessible price point.',
     images: [
-      'https://images.unsplash.com/photo-1431540015899-9b4e05eb0048?w=800',
-      'https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=800',
-      'https://images.unsplash.com/photo-1510076857177-7470076d4098?w=800',
+      'https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1628481578925-c4a0d60e0644?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1758810411905-04fb6f9396e1?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1772127822552-ce9ef537bdcf?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Birthday Party', 'Private Celebration', 'Corporate Event'],
     venueType: 'Lawn/Farmhouse',
@@ -327,10 +332,10 @@ const venues = [
     description:
       'A versatile and expansive convention hall strategically located near the Bombay Exhibition Centre in Goregaon. Metro Convention Hall features modular spaces, professional-grade staging, and full logistical support, making it the go-to venue for trade shows, exhibitions, large-scale conferences, and grand weddings.',
     images: [
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
-      'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=800',
-      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800',
-      'https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=800',
+      'https://images.unsplash.com/photo-1759477274012-263d469f0e16?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1778877035448-385f61f6a4eb?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1778876090230-ebc305155aa9?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1728486890783-468838bb1be3?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Conference', 'Corporate Event', 'Exhibition', 'Wedding', 'Trade Show'],
     venueType: 'Convention Centre',
@@ -351,10 +356,10 @@ const venues = [
     description:
       'An elegant banquet hall distinguished by its stunning indoor garden atrium filled with orchids and tropical plants. The Orchid Pavilion offers a unique blend of indoor comfort and garden-like beauty, creating a serene and visually captivating setting for weddings, engagements, and intimate celebrations.',
     images: [
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800',
-      'https://images.unsplash.com/photo-1510076857177-7470076d4098?w=800',
-      'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=800',
-      'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800',
+      'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=1080&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1745573673583-a51f665ae48e?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1745573673416-66e829644ae9?auto=format&fit=crop&w=1080&q=80',
+      'https://images.unsplash.com/photo-1783314863884-be035ed5ed5c?auto=format&fit=crop&w=1080&q=80',
     ],
     eventTypes: ['Wedding', 'Engagement', 'Birthday Party', 'Reception', 'Private Celebration'],
     venueType: 'Banquet Hall',

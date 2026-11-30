@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Star, MapPin, Users, Wallet, ArrowRight, Award, CheckCircle, XCircle } from 'lucide-react';
 import { formatPrice } from '../../utils/validation';
+import { getVenueCoverImage, handleVenueImageError } from '../../utils/venueImages';
 
 function MatchScorePill({ score }) {
   const color = score >= 70 ? 'bg-green-100 text-green-700' : score >= 50 ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600';
@@ -31,7 +32,7 @@ function Badge({ badge }) {
 export default function RecommendedVenueCard({ matchedVenue }) {
   const { venue, score, badge, matchingCriteria, missingPreferences, explanation } = matchedVenue;
 
-  const imageUrl = venue.images?.[0] || `https://images.unsplash.com/photo-1519167758481-83f29c0f6ae2?w=600&auto=format&fit=crop`;
+  const imageUrl = getVenueCoverImage(venue);
 
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 group flex flex-col">
@@ -41,7 +42,7 @@ export default function RecommendedVenueCard({ matchedVenue }) {
           src={imageUrl}
           alt={venue.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          onError={e => { e.target.src = 'https://images.unsplash.com/photo-1519167758481-83f29c0f6ae2?w=600&auto=format&fit=crop'; }}
+          onError={e => handleVenueImageError(e, venue.venueType)}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
         <div className="absolute top-3 left-3 flex gap-2">

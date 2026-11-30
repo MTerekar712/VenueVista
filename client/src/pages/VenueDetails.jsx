@@ -184,7 +184,7 @@ export default function VenueDetails() {
         </nav>
 
         {/* Gallery */}
-        <ImageGallery images={venue.images} venueName={venue.name} />
+        <ImageGallery images={venue.images} venueName={venue.name} venueType={venue.venueType} />
 
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
