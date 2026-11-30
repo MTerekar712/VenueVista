@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, MapPin, Calendar, Users, Navigation, Loader2 } from 'lucide-react';
 import useUserLocation from '../hooks/useUserLocation';
