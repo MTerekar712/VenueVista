@@ -1,4 +1,5 @@
 const Venue = require('../models/Venue');
+const { getOrRefreshGoogleRating } = require('../services/googlePlacesService');
 
 /**
  * Calculate great-circle distance in kilometres using the Haversine formula.
@@ -222,9 +223,32 @@ const getVenueBySlug = async (req, res, next) => {
   }
 };
 
+const getVenueGoogleRating = async (req, res, next) => {
+  try {
+    const venue = await Venue.findById(req.params.id);
+    if (!venue) {
+      return res.status(404).json({
+        success: false,
+        message: 'Venue not found',
+      });
+    }
+
+    const forceRefresh = req.query.refresh === 'true';
+    const ratingResult = await getOrRefreshGoogleRating(venue, { forceRefresh });
+
+    return res.status(200).json({
+      success: true,
+      data: ratingResult,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getVenues,
   getFeaturedVenues,
   getVenueById,
   getVenueBySlug,
+  getVenueGoogleRating,
 };

@@ -1,19 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import Hero from '../components/Hero';
 import Categories from '../components/Categories';
 import VenueGrid from '../components/VenueGrid';
+import WebsiteStatsSection from '../components/WebsiteStatsSection';
 import HowItWorks from '../components/HowItWorks';
 import Testimonials from '../components/Testimonials';
 import CTASection from '../components/CTASection';
 import { getFeaturedVenues } from '../services/venueService';
 import { FadeInSection } from '../components/MotionPrimitives';
+import { animateScrollReveals } from '../utils/gsapAnimations';
 
 export default function Home() {
+  const homeRef = useRef(null);
   const [featuredVenues, setFeaturedVenues] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+    if (!homeRef.current) return undefined;
+    const ctx = animateScrollReveals(homeRef.current);
+    return () => {
+      if (ctx) ctx.revert();
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -52,7 +63,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div>
+    <div ref={homeRef}>
       <Hero />
 
       <Categories />
@@ -60,7 +71,7 @@ export default function Home() {
       {/* Featured Venues Section */}
       <section className="py-16 sm:py-20 md:py-28 section-padding bg-ivory">
         <div className="container-custom">
-          <FadeInSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <FadeInSection className="gsap-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-gold block mb-3">
                 Curated Collection (Demo Listings)
@@ -81,6 +92,8 @@ export default function Home() {
           <VenueGrid venues={featuredVenues} loading={loading} error={error} />
         </div>
       </section>
+
+      <WebsiteStatsSection />
 
       <HowItWorks />
 

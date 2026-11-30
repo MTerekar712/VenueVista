@@ -23,7 +23,9 @@ import ImageGallery from '../components/ImageGallery';
 import EnquiryForm from '../components/EnquiryForm';
 import VenueCard from '../components/VenueCard';
 import { VenueDetailSkeleton } from '../components/LoadingSkeleton';
-import { getVenueById, getVenues } from '../services/venueService';
+import { getVenueById, getVenues, getVenueGoogleRating } from '../services/venueService';
+import { trackPageView } from '../services/analyticsService';
+import GoogleRatingBadge from '../components/GoogleRatingBadge';
 import { useFavorites } from '../context/FavoritesContext';
 import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../utils/validation';
@@ -50,6 +52,7 @@ export default function VenueDetails() {
   const [savingToProfile, setSavingToProfile] = useState(false);
 
   const [venue, setVenue] = useState(null);
+  const [googleRatingInfo, setGoogleRatingInfo] = useState(null);
   const [relatedVenues, setRelatedVenues] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -58,12 +61,29 @@ export default function VenueDetails() {
     let mounted = true;
     setLoading(true);
     setError(null);
+    setGoogleRatingInfo(null);
 
     getVenueById(id)
       .then((res) => {
         if (!mounted) return;
         const venueData = res?.data;
         setVenue(venueData);
+
+        if (venueData?._id) {
+          trackPageView({
+            path: `/venues/${venueData._id}`,
+            venueId: venueData._id,
+            venueName: venueData.name,
+          });
+
+          getVenueGoogleRating(venueData._id)
+            .then((ratingRes) => {
+              if (mounted && ratingRes?.success && ratingRes.data) {
+                setGoogleRatingInfo(ratingRes.data);
+              }
+            })
+            .catch(() => {});
+        }
 
         if (venueData?.venueType) {
           getVenues({ venueType: venueData.venueType })
@@ -199,6 +219,13 @@ export default function VenueDetails() {
                         {venue.rating} / 5.0
                       </span>
                     )}
+                  </div>
+                  <div className="mt-2.5">
+                    <GoogleRatingBadge
+                      googleRating={googleRatingInfo?.googleRating ?? venue.googleRating}
+                      googleReviewCount={googleRatingInfo?.googleReviewCount ?? venue.googleReviewCount}
+                      googleMapsUri={googleRatingInfo?.googleMapsUri ?? venue.googleMapsUri}
+                    />
                   </div>
                 </div>
 

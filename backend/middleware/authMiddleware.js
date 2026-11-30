@@ -68,4 +68,17 @@ async function optionalAuth(req, res, next) {
   next();
 }
 
-module.exports = { protect, optionalAuth, getJwtSecret };
+/**
+ * Require authenticated user to have the 'admin' role.
+ */
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(403).json({
+      success: false,
+      message: 'Admin access required.',
+    });
+  }
+  next();
+}
+
+module.exports = { protect, optionalAuth, requireAdmin, getJwtSecret };

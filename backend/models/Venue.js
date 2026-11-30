@@ -73,6 +73,31 @@ const venueSchema = new mongoose.Schema({
     min: [0, 'Rating cannot be less than 0'],
     max: [5, 'Rating cannot be more than 5'],
   },
+  googlePlaceId: {
+    type: String,
+    trim: true,
+    default: null,
+  },
+  googleRating: {
+    type: Number,
+    min: [0, 'Google rating cannot be less than 0'],
+    max: [5, 'Google rating cannot be more than 5'],
+    default: null,
+  },
+  googleReviewCount: {
+    type: Number,
+    min: [0, 'Google review count cannot be negative'],
+    default: null,
+  },
+  googleMapsUri: {
+    type: String,
+    trim: true,
+    default: null,
+  },
+  googleRatingUpdatedAt: {
+    type: Date,
+    default: null,
+  },
   featured: {
     type: Boolean,
     default: false,

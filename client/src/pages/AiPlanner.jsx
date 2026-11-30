@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Sparkles, AlertCircle, ArrowUpDown, ChevronDown, Bookmark, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
 import { planEvent, refinePlan } from '../services/aiService';
 import { useAuth } from '../context/AuthContext';
 import { REGION_GROUPS } from '../data/mumbaiRegions';
+import { animateAiResults } from '../utils/gsapAnimations';
 import EventInputForm from '../components/ai/EventInputForm';
 import AiLoadingSteps from '../components/ai/AiLoadingSteps';
 import RecommendedVenueCard from '../components/ai/RecommendedVenueCard';
@@ -43,6 +44,15 @@ export default function AiPlanner() {
   const [planData, setPlanData] = useState(null);
   const [activeTab, setActiveTab] = useState('venues');
   const [sortBy, setSortBy] = useState('score');
+  const resultsRef = useRef(null);
+
+  useEffect(() => {
+    if (!planData || loading || !resultsRef.current) return undefined;
+    const ctx = animateAiResults(resultsRef.current);
+    return () => {
+      if (ctx) ctx.revert();
+    };
+  }, [planData, activeTab, loading]);
 
   const handlePlan = async (payload) => {
     setLoading(true);
@@ -195,7 +205,7 @@ export default function AiPlanner() {
 
       {/* Results */}
       {planData && !loading && (
-        <section className="section-padding pb-20">
+        <section ref={resultsRef} className="section-padding pb-20">
           <div className="container-custom space-y-8">
 
             {/* Summary banner */}
@@ -331,7 +341,9 @@ export default function AiPlanner() {
                     ) : (
                       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                         {sortedVenues.map((mv, idx) => (
-                          <RecommendedVenueCard key={mv.venue._id || idx} matchedVenue={mv} />
+                          <div key={mv.venue._id || idx} className="gsap-ai-item">
+                            <RecommendedVenueCard matchedVenue={mv} />
+                          </div>
                         ))}
                       </div>
                     )}

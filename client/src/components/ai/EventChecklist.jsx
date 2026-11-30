@@ -99,7 +99,7 @@ export default function EventChecklist({ checklist: initialChecklist }) {
                   {categoryTasks.map(task => (
                     <div
                       key={task.id}
-                      className={`flex items-start gap-3 px-4 py-3 transition-colors ${task.completed ? 'bg-gray-50/50' : 'hover:bg-gray-50/30'}`}
+                      className={`gsap-ai-item flex items-start gap-3 px-4 py-3 transition-colors ${task.completed ? 'bg-gray-50/50' : 'hover:bg-gray-50/30'}`}
                     >
                       <button
                         onClick={() => toggle(task.id)}

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { MapPin, Users, Star, Heart, Navigation } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
 import { formatPrice } from '../utils/validation';
+import GoogleRatingBadge from './GoogleRatingBadge';
 
 export default function VenueCard({ venue }) {
   const { isFavorite, addFavorite, removeFavorite } = useFavorites();
@@ -29,8 +30,6 @@ export default function VenueCard({ venue }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col border border-gray-100/70"
@@ -96,10 +95,19 @@ export default function VenueCard({ venue }) {
         </div>
 
         {venue.venueType && (
-          <span className="inline-block self-start text-xs font-medium bg-sage text-primary px-2.5 py-1 rounded-full mb-3">
+          <span className="inline-block self-start text-xs font-medium bg-sage text-primary px-2.5 py-1 rounded-full mb-2.5">
             {venue.venueType}
           </span>
         )}
+
+        <div className="mb-3">
+          <GoogleRatingBadge
+            googleRating={venue.googleRating}
+            googleReviewCount={venue.googleReviewCount}
+            googleMapsUri={venue.googleMapsUri}
+            compact
+          />
+        </div>
 
         <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
           <div className="flex items-center gap-3 text-sm text-muted">

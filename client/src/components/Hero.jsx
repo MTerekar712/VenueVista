@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, MapPin, Calendar, Users, Navigation, Loader2 } from 'lucide-react';
 import useUserLocation from '../hooks/useUserLocation';
+import { animateHeroTimeline } from '../utils/gsapAnimations';
 
 const locations = [
   'All Locations', 'Bandra West', 'Andheri West', 'Andheri East', 'Thane West',
@@ -16,7 +17,7 @@ const eventTypes = [
 
 export default function Hero() {
   const navigate = useNavigate();
-  const [visible, setVisible] = useState(false);
+  const heroRef = useRef(null);
   const { isLocating, errorMessage: locationError, requestLocation } = useUserLocation();
   const [search, setSearch] = useState({
     location: '',
@@ -26,8 +27,11 @@ export default function Hero() {
   });
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 100);
-    return () => clearTimeout(timer);
+    if (!heroRef.current) return undefined;
+    const ctx = animateHeroTimeline(heroRef.current);
+    return () => {
+      if (ctx) ctx.revert();
+    };
   }, []);
 
   const handleChange = (e) => {
@@ -64,9 +68,9 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="gsap-hero-bg absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
         style={{
           backgroundImage:
             'url(https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600)',
@@ -77,27 +81,19 @@ export default function Hero() {
 
       <div className="relative z-10 w-full section-padding pt-28 pb-20 sm:py-32 md:py-40">
         <div className="container-custom text-center">
-          <div
-            className={`transition-all duration-1000 ease-out ${
-              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}
-          >
-            <h1 className="font-display heading-hero text-white font-bold mb-5 sm:mb-6">
+          <div>
+            <h1 className="gsap-hero-title font-display heading-hero text-white font-bold mb-5 sm:mb-6">
               Find the Perfect Venue
               <br />
               <span className="text-gold">for Every Occasion</span>
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-white/85 max-w-2xl mx-auto mb-8 sm:mb-12 font-light leading-relaxed px-2">
+            <p className="gsap-hero-subtitle text-base sm:text-lg md:text-xl text-white/85 max-w-2xl mx-auto mb-8 sm:mb-12 font-light leading-relaxed px-2">
               Discover exceptional spaces to celebrate your moments, create memories, and
               bring your vision to life.
             </p>
           </div>
 
-          <div
-            className={`transition-all duration-1000 delay-300 ease-out ${
-              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-            }`}
-          >
+          <div className="gsap-hero-search">
             <form
               onSubmit={handleSearch}
               className="bg-white rounded-2xl shadow-2xl p-4 md:p-6 max-w-4xl mx-auto"
@@ -180,7 +176,7 @@ export default function Hero() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+              <div className="gsap-hero-actions mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                 <button
                   type="submit"
                   className="btn-primary flex items-center justify-center gap-2 px-8 py-3 text-base min-h-[46px]"

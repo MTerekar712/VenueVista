@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import VenueCard from './VenueCard';
 import { VenueGridSkeleton } from './LoadingSkeleton';
 import { Search } from 'lucide-react';
@@ -41,15 +40,12 @@ export default function VenueGrid({ venues, loading, error }) {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.25 }}
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
-    >
+    <div className="gsap-stagger-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
       {venues.map((venue) => (
-        <VenueCard key={venue._id || venue.id} venue={venue} />
+        <div key={venue._id || venue.id} className="gsap-stagger-card">
+          <VenueCard venue={venue} />
+        </div>
       ))}
-    </motion.div>
+    </div>
   );
 }

@@ -73,7 +73,7 @@ export default function BudgetPlanner({ budgetPlan }) {
           const currentAmount = Number(amounts[cat.category]) || 0;
           const barWidth = totalBudget > 0 ? Math.min(100, (currentAmount / totalBudget) * 100) : 0;
           return (
-            <div key={cat.category} className="p-4 hover:bg-gray-50/50 transition-colors">
+            <div key={cat.category} className="gsap-ai-item p-4 hover:bg-gray-50/50 transition-colors">
               <div className="flex items-start gap-3">
                 <span className="text-2xl flex-shrink-0 mt-0.5">{CATEGORY_ICONS[cat.category] || '📌'}</span>
                 <div className="flex-grow min-w-0">

@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Landmark, Menu, X, Heart, Sparkles, User, LogOut, ChevronDown, Sun, Moon } from 'lucide-react';
+import { Landmark, Menu, X, Heart, Sparkles, User, LogOut, ChevronDown, Sun, Moon, BarChart3 } from 'lucide-react';
 import { useFavorites } from '../context/FavoritesContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { animateMobileNavItems } from '../utils/gsapAnimations';
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -19,6 +21,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
+  const mobileDrawerRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { favoritesCount } = useFavorites();
@@ -57,13 +60,36 @@ export default function Navbar() {
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen || !mobileDrawerRef.current) return undefined;
+    const ctx = animateMobileNavItems(mobileDrawerRef.current);
+    return () => {
+      if (ctx) ctx.revert();
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
 
   const handleCategoryClick = (e) => {
+    setMobileOpen(false);
     if (isHome) {
       e.preventDefault();
       const el = document.getElementById('categories');
@@ -78,7 +104,8 @@ export default function Navbar() {
   const logoColor = scrolled || !isHome ? 'text-primary' : 'text-white';
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navBg}`}>
+    <>
+      <header className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${navBg}`}>
       <div className="container-custom section-padding">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className={`flex items-center gap-2 ${logoColor} transition-colors duration-300`}>
@@ -219,6 +246,15 @@ export default function Navbar() {
                       <User className="w-4 h-4 text-primary" />
                       My Profile
                     </Link>
+                    {user?.role === 'admin' && (
+                      <Link
+                        to="/admin/analytics"
+                        className="flex items-center gap-2 px-4 py-2.5 text-sm text-dark hover:bg-sage transition-colors"
+                      >
+                        <BarChart3 className="w-4 h-4 text-gold" />
+                        Analytics Dashboard
+                      </Link>
+                    )}
                     <button
                       type="button"
                       onClick={handleLogout}
@@ -267,137 +303,189 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+      </header>
 
-      <div
-        className={`fixed inset-0 bg-black/50 z-40 lg:hidden transition-opacity duration-300 ${
-          mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-        onClick={() => setMobileOpen(false)}
-      />
-
-      <div
-        className={`fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white z-50 shadow-2xl lg:hidden transform transition-transform duration-300 ease-out ${
-          mobileOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        <div className="flex items-center justify-between p-5 border-b border-gray-100">
-          <Link to="/" className="flex items-center gap-2 text-primary">
-            <Landmark className="w-6 h-6" />
-            <span className="font-display text-lg font-bold">VenueVista</span>
-          </Link>
-          <button
+      {createPortal(
+        <div
+          className={`fixed inset-0 z-[90] lg:hidden ${
+            mobileOpen ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
+          aria-hidden={!mobileOpen}
+        >
+          {/* Opaque backdrop overlay */}
+          <div
+            className={`fixed inset-0 bg-black/65 transition-opacity duration-300 ${
+              mobileOpen ? 'opacity-100' : 'opacity-0'
+            }`}
             onClick={() => setMobileOpen(false)}
-            className="p-2 text-dark hover:bg-gray-100 rounded-lg"
-            aria-label="Close menu"
+          />
+
+          {/* Solid deep forest-green mobile drawer */}
+          <aside
+            ref={mobileDrawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
+            className={`fixed top-0 right-0 h-[100dvh] w-80 max-w-[88vw] bg-[#142B24] text-[#F7F5F0] z-[100] shadow-2xl border-l border-white/10 flex flex-col overflow-y-auto transform transition-transform duration-300 ease-out ${
+              mobileOpen ? 'translate-x-0' : 'translate-x-full'
+            }`}
           >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-        <nav className="p-5 flex flex-col gap-1">
-          {navLinks.map((link) =>
-            link.isAnchor ? (
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0 bg-[#142B24]">
               <Link
-                key={link.label}
-                to={link.to}
-                onClick={handleCategoryClick}
-                className="px-4 py-3 rounded-lg text-dark hover:bg-sage transition-colors font-medium"
+                to="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2.5 text-[#F7F5F0]"
               >
-                {link.label}
+                <Landmark className="w-6 h-6 text-gold shrink-0" />
+                <span className="font-display text-xl font-bold tracking-tight">VenueVista</span>
               </Link>
-            ) : link.isAi ? (
-              <NavLink
-                key={link.label}
-                to={link.to}
-                className={({ isActive }) =>
-                  `px-4 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
-                    isActive ? 'text-primary bg-sage' : 'text-dark hover:bg-sage'
-                  }`
-                }
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#F7F5F0] hover:bg-white/10 rounded-lg transition-colors"
+                aria-label="Close menu"
               >
-                <Sparkles className="w-4 h-4 text-gold" />
-                {link.label}
-              </NavLink>
-            ) : (
-              <NavLink
-                key={link.label}
-                to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) =>
-                  `px-4 py-3 rounded-lg font-medium transition-colors ${
-                    isActive ? 'text-primary bg-sage' : 'text-dark hover:bg-sage'
-                  }`
-                }
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav className="p-4 flex flex-col gap-1.5 flex-1">
+              {navLinks.map((link) =>
+                link.isAnchor ? (
+                  <Link
+                    key={link.label}
+                    to={link.to}
+                    onClick={handleCategoryClick}
+                    className="mobile-nav-item min-h-[44px] px-4 py-3 rounded-xl text-[#F7F5F0] hover:bg-[#2A5243] hover:text-gold transition-colors font-medium flex items-center"
+                  >
+                    {link.label}
+                  </Link>
+                ) : link.isAi ? (
+                  <NavLink
+                    key={link.label}
+                    to={link.to}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `mobile-nav-item min-h-[44px] px-4 py-3 rounded-xl font-medium transition-colors flex items-center gap-2.5 ${
+                        isActive
+                          ? 'bg-[#2A5243] text-gold border-l-2 border-gold'
+                          : 'text-[#F7F5F0] hover:bg-[#2A5243] hover:text-gold'
+                      }`
+                    }
+                  >
+                    <Sparkles className="w-4 h-4 text-gold shrink-0" />
+                    <span>{link.label}</span>
+                  </NavLink>
+                ) : (
+                  <NavLink
+                    key={link.label}
+                    to={link.to}
+                    end={link.to === '/'}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `mobile-nav-item min-h-[44px] px-4 py-3 rounded-xl font-medium transition-colors flex items-center ${
+                        isActive
+                          ? 'bg-[#2A5243] text-gold border-l-2 border-gold'
+                          : 'text-[#F7F5F0] hover:bg-[#2A5243] hover:text-gold'
+                      }`
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                )
+              )}
+
+              <Link
+                to="/explore?favoritesOnly=true"
+                onClick={() => setMobileOpen(false)}
+                className="mobile-nav-item min-h-[44px] px-4 py-3 rounded-xl text-[#F7F5F0] hover:bg-[#2A5243] hover:text-gold transition-colors font-medium flex items-center gap-2.5"
               >
-                {link.label}
-              </NavLink>
-            )
-          )}
-          <Link
-            to="/explore?favoritesOnly=true"
-            className="px-4 py-3 rounded-lg text-dark hover:bg-sage transition-colors font-medium flex items-center gap-2"
-          >
-            <Heart className="w-4 h-4" />
-            Favorites
-            {favoritesCount > 0 && (
-              <span className="ml-auto w-6 h-6 bg-gold text-white text-xs font-bold rounded-full flex items-center justify-center">
-                {favoritesCount}
-              </span>
-            )}
-          </Link>
-          <div className="px-4 py-3 rounded-lg flex items-center justify-between text-dark">
-            <span className="font-medium flex items-center gap-2">
-              {isDark ? <Moon className="w-4 h-4 text-gold" /> : <Sun className="w-4 h-4 text-gold" />}
-              {isDark ? 'Dark Mode' : 'Light Mode'}
-            </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={isDark}
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              onClick={toggleTheme}
-              className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-300 ${
-                isDark ? 'bg-primary border-white/20' : 'bg-sage border-gray-200'
-              }`}
-            >
-              <span
-                className={`inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-300 ${
-                  isDark ? 'translate-x-6' : 'translate-x-1'
-                }`}
-              />
-            </button>
-          </div>
-          <div className="pt-4 mt-2 border-t border-gray-100 space-y-2">
-            {isAuthenticated ? (
-              <>
-                <Link
-                  to="/profile"
-                  className="px-4 py-3 rounded-lg text-dark hover:bg-sage transition-colors font-medium flex items-center gap-2"
-                >
-                  <User className="w-4 h-4 text-primary" />
-                  My Profile ({user?.name?.split(' ')[0]})
-                </Link>
+                <Heart className="w-4 h-4 text-gold shrink-0" />
+                <span>Favorites</span>
+                {favoritesCount > 0 && (
+                  <span className="ml-auto w-6 h-6 bg-gold text-[#142B24] text-xs font-bold rounded-full flex items-center justify-center">
+                    {favoritesCount}
+                  </span>
+                )}
+              </Link>
+
+              <div className="mobile-nav-item min-h-[44px] px-4 py-3 rounded-xl flex items-center justify-between text-[#F7F5F0]">
+                <span className="font-medium flex items-center gap-2.5">
+                  {isDark ? <Moon className="w-4 h-4 text-gold shrink-0" /> : <Sun className="w-4 h-4 text-gold shrink-0" />}
+                  <span>{isDark ? 'Dark Mode' : 'Light Mode'}</span>
+                </span>
                 <button
                   type="button"
-                  onClick={handleLogout}
-                  className="w-full px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors font-medium flex items-center gap-2"
+                  role="switch"
+                  aria-checked={isDark}
+                  aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                  onClick={toggleTheme}
+                  className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-300 ${
+                    isDark ? 'bg-[#2A5243] border-gold/50' : 'bg-white/15 border-white/30'
+                  }`}
                 >
-                  <LogOut className="w-4 h-4" />
-                  Sign Out
+                  <span
+                    className={`inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-300 ${
+                      isDark ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
                 </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login" className="btn-outline w-full text-center block">
-                  Sign In
-                </Link>
-                <Link to="/signup" className="btn-primary w-full text-center block">
-                  Sign Up
-                </Link>
-              </>
-            )}
-          </div>
-        </nav>
-      </div>
-    </header>
+              </div>
+
+              <div className="pt-4 mt-2 border-t border-white/10 space-y-2.5">
+                {isAuthenticated ? (
+                  <>
+                    <Link
+                      to="/profile"
+                      onClick={() => setMobileOpen(false)}
+                      className="mobile-nav-item min-h-[44px] px-4 py-3 rounded-xl text-[#F7F5F0] hover:bg-[#2A5243] hover:text-gold transition-colors font-medium flex items-center gap-2.5"
+                    >
+                      <User className="w-4 h-4 text-gold shrink-0" />
+                      <span className="truncate">My Profile ({user?.name?.split(' ')[0]})</span>
+                    </Link>
+                    {user?.role === 'admin' && (
+                      <Link
+                        to="/admin/analytics"
+                        onClick={() => setMobileOpen(false)}
+                        className="mobile-nav-item min-h-[44px] px-4 py-3 rounded-xl text-[#F7F5F0] hover:bg-[#2A5243] hover:text-gold transition-colors font-medium flex items-center gap-2.5"
+                      >
+                        <BarChart3 className="w-4 h-4 text-gold shrink-0" />
+                        <span>Analytics Dashboard</span>
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="mobile-nav-item w-full min-h-[44px] px-4 py-3 rounded-xl text-red-300 hover:bg-red-500/20 transition-colors font-medium flex items-center gap-2.5"
+                    >
+                      <LogOut className="w-4 h-4 shrink-0" />
+                      <span>Sign Out</span>
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      onClick={() => setMobileOpen(false)}
+                      className="mobile-nav-item min-h-[44px] w-full flex items-center justify-center px-4 py-2.5 rounded-xl border border-white/30 text-[#F7F5F0] hover:bg-white/10 font-medium transition-colors"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      to="/signup"
+                      onClick={() => setMobileOpen(false)}
+                      className="mobile-nav-item min-h-[44px] w-full flex items-center justify-center px-4 py-2.5 rounded-xl bg-gold text-[#142B24] hover:bg-gold/90 font-semibold transition-colors"
+                    >
+                      Sign Up
+                    </Link>
+                  </>
+                )}
+              </div>
+            </nav>
+          </aside>
+        </div>,
+        document.body
+      )}
+    </>
   );
 }

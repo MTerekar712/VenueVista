@@ -14,3 +14,10 @@ export async function getVenueById(id) {
   const response = await api.get(`/venues/${id}`);
   return response.data;
 }
+
+export async function getVenueGoogleRating(id, refresh = false) {
+  const response = await api.get(`/venues/${id}/google-rating`, {
+    params: refresh ? { refresh: 'true' } : {},
+  });
+  return response.data;
+}

@@ -206,3 +206,29 @@ AI coding assistants were used to help scaffold components, backend boilerplate,
 - [Express.js](https://expressjs.com/)
 - [Mongoose](https://mongoosejs.com/)
 - [Unsplash Photography](https://unsplash.com/)
+
+
+---
+
+## Analytics & Google Places Integration
+
+### Backend Environment Variables (`backend/.env`)
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+CLIENT_URL=http://localhost:5173
+GEMINI_API_KEY=your_gemini_api_key_here
+JWT_SECRET=your_super_secret_jwt_key_here
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_PLACES_API_KEY=your_google_places_api_key
+ANALYTICS_SALT=your_random_analytics_salt
+```
+
+- **`GOOGLE_PLACES_API_KEY`** *(optional)*: Enables live Google Places API (New v1) rating & review count lookup for venues, cached in MongoDB for 24 hours. If omitted, venues cleanly display `"Rating not available"` when no cached rating exists.
+- **`ANALYTICS_SALT`** *(optional)*: Salt used for privacy-conscious SHA-256 visitor hashing in website analytics.
+
+### Admin Analytics Dashboard
+
+- Public homepage statistics (`GET /api/analytics/public`) expose only aggregated, non-sensitive counts (visits, unique visitors, registered users, venues, enquiries).
+- Detailed analytics (`GET /api/analytics/admin`) and the `/admin/analytics` UI route require an authenticated user with `role: "admin"`.

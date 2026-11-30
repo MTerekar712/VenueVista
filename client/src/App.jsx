@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import { PageTransition } from './components/MotionPrimitives';
+import { trackPageView } from './services/analyticsService';
 import { FavoritesProvider } from './context/FavoritesContext';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
@@ -19,11 +20,19 @@ import AiPlanner from './pages/AiPlanner';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Profile from './pages/Profile';
+import AdminAnalytics from './pages/AdminAnalytics';
 import NotFound from './pages/NotFound';
 
 function AppContent() {
   const { theme } = useTheme();
   const location = useLocation();
+
+  useEffect(() => {
+    // VenueDetails tracks its own venue_view with venueId & venueName
+    if (!location.pathname.startsWith('/venues/')) {
+      trackPageView({ path: location.pathname });
+    }
+  }, [location.pathname]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -47,6 +56,14 @@ function AppContent() {
                   element={
                     <ProtectedRoute>
                       <PageTransition><Profile /></PageTransition>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/analytics"
+                  element={
+                    <ProtectedRoute requireAdmin>
+                      <PageTransition><AdminAnalytics /></PageTransition>
                     </ProtectedRoute>
                   }
                 />

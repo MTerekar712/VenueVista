@@ -96,11 +96,10 @@ export default function ImageGallery({ images = [], venueName = 'Venue' }) {
               key={idx}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`relative aspect-[16/10] rounded-lg overflow-hidden border-2 transition-all ${
-                activeIndex === idx
-                  ? 'border-primary ring-2 ring-primary/20'
-                  : 'border-transparent opacity-70 hover:opacity-100'
-              }`}
+              className={`relative aspect-[16/10] rounded-lg overflow-hidden border-2 transition-all ${activeIndex === idx
+                ? 'border-primary ring-2 ring-primary/20'
+                : 'border-transparent opacity-70 hover:opacity-100'
+                }`}
             >
               <img
                 src={img}
