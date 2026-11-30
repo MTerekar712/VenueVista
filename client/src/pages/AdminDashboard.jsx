@@ -1,14 +1,27 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import AdminLayout from '../components/admin/AdminLayout';
-import AdminOverview from '../components/admin/AdminOverview';
-import AdminVenues from '../components/admin/AdminVenues';
-import AdminEnquiries from '../components/admin/AdminEnquiries';
-import AdminQueries from '../components/admin/AdminQueries';
-import AdminUsers from '../components/admin/AdminUsers';
-import AdminAnalyticsPanel from '../components/admin/AdminAnalyticsPanel';
-import AdminSettings from '../components/admin/AdminSettings';
 import { fetchDashboardStats } from '../services/adminService';
+
+// Lazy-load heavy admin sections — each is 8–43 KB
+const AdminOverview = React.lazy(() => import('../components/admin/AdminOverview'));
+const AdminVenues = React.lazy(() => import('../components/admin/AdminVenues'));
+const AdminEnquiries = React.lazy(() => import('../components/admin/AdminEnquiries'));
+const AdminQueries = React.lazy(() => import('../components/admin/AdminQueries'));
+const AdminUsers = React.lazy(() => import('../components/admin/AdminUsers'));
+const AdminAnalyticsPanel = React.lazy(() => import('../components/admin/AdminAnalyticsPanel'));
+const AdminSettings = React.lazy(() => import('../components/admin/AdminSettings'));
+
+function SectionLoader() {
+  return (
+    <div className="flex items-center justify-center py-20">
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-8 h-8 border-2 border-primary/20 border-t-primary rounded-full animate-spin" />
+        <p className="text-sm text-gray-500">Loading section…</p>
+      </div>
+    </div>
+  );
+}
 
 const VALID_SECTIONS = new Set([
   'overview',
@@ -61,21 +74,23 @@ export default function AdminDashboard() {
       onSelectSection={handleSelectSection}
       badges={badges}
     >
-      {activeSection === 'overview' && (
-        <AdminOverview onNavigate={handleSelectSection} />
-      )}
-      {activeSection === 'venues' && (
-        <AdminVenues onStatsChanged={refreshBadges} />
-      )}
-      {activeSection === 'enquiries' && (
-        <AdminEnquiries onStatsChanged={refreshBadges} />
-      )}
-      {activeSection === 'queries' && (
-        <AdminQueries onStatsChanged={refreshBadges} />
-      )}
-      {activeSection === 'users' && <AdminUsers />}
-      {activeSection === 'analytics' && <AdminAnalyticsPanel />}
-      {activeSection === 'settings' && <AdminSettings />}
+      <Suspense fallback={<SectionLoader />}>
+        {activeSection === 'overview' && (
+          <AdminOverview onNavigate={handleSelectSection} />
+        )}
+        {activeSection === 'venues' && (
+          <AdminVenues onStatsChanged={refreshBadges} />
+        )}
+        {activeSection === 'enquiries' && (
+          <AdminEnquiries onStatsChanged={refreshBadges} />
+        )}
+        {activeSection === 'queries' && (
+          <AdminQueries onStatsChanged={refreshBadges} />
+        )}
+        {activeSection === 'users' && <AdminUsers />}
+        {activeSection === 'analytics' && <AdminAnalyticsPanel />}
+        {activeSection === 'settings' && <AdminSettings />}
+      </Suspense>
     </AdminLayout>
   );
 }

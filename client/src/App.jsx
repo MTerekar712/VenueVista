@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
@@ -16,13 +16,27 @@ import Explore from './pages/Explore';
 import VenueDetails from './pages/VenueDetails';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import AiPlanner from './pages/AiPlanner';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
-import Profile from './pages/Profile';
-import AdminDashboard from './pages/AdminDashboard';
-import AdminAnalytics from './pages/AdminAnalytics';
 import NotFound from './pages/NotFound';
+
+// Lazy-loaded routes — keeps admin & heavy pages out of the main bundle
+const AiPlanner = React.lazy(() => import('./pages/AiPlanner'));
+const Profile = React.lazy(() => import('./pages/Profile'));
+const AdminDashboard = React.lazy(() => import('./pages/AdminDashboard'));
+const AdminAnalytics = React.lazy(() => import('./pages/AdminAnalytics'));
+
+// Shared loading spinner for Suspense fallback
+function LazyFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-ivory">
+      <div className="flex flex-col items-center gap-4">
+        <div className="w-10 h-10 border-3 border-primary/20 border-t-primary rounded-full animate-spin" />
+        <p className="text-sm text-muted font-body">Loading…</p>
+      </div>
+    </div>
+  );
+}
 
 function AppContent() {
   const { theme } = useTheme();
@@ -43,6 +57,7 @@ function AppContent() {
           <ScrollToTop />
           {!isAdminWorkspace && <Navbar />}
           <main className="min-h-screen overflow-x-hidden">
+            <Suspense fallback={<LazyFallback />}>
             <AnimatePresence mode="wait">
               <Routes location={location} key={location.pathname}>
                 <Route path="/" element={<PageTransition><Home /></PageTransition>} />
@@ -80,6 +95,7 @@ function AppContent() {
                 <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
               </Routes>
             </AnimatePresence>
+            </Suspense>
           </main>
           {!isAdminWorkspace && <Footer />}
           <Toaster
