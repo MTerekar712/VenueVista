@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Landmark, Menu, X, Heart, Sparkles, User, LogOut, ChevronDown, Sun, Moon, BarChart3 } from 'lucide-react';
+import { Menu, X, Heart, Sparkles, User, LogOut, ChevronDown, Sun, Moon, BarChart3 } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 import { useFavorites } from '../context/FavoritesContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -109,7 +110,7 @@ export default function Navbar() {
       <div className="container-custom section-padding">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className={`flex items-center gap-2 ${logoColor} transition-colors duration-300`}>
-            <Landmark className="w-7 h-7 md:w-8 md:h-8" />
+            <BrandLogo className="w-8 h-8 md:w-9 md:h-9" />
             <span className="font-display text-xl md:text-2xl font-bold tracking-tight">VenueVista</span>
           </Link>
 
@@ -336,7 +337,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-2.5 text-[#F7F5F0]"
               >
-                <Landmark className="w-6 h-6 text-gold shrink-0" />
+                <BrandLogo className="w-7 h-7 shrink-0" />
                 <span className="font-display text-xl font-bold tracking-tight">VenueVista</span>
               </Link>
               <button

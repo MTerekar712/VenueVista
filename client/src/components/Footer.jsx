@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Landmark, Mail, Phone, MapPin, Instagram, Facebook, Twitter, Linkedin, Heart } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, Facebook, Twitter, Linkedin, Heart } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const quickLinks = [
   { to: '/', label: 'Home' },
@@ -26,7 +27,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2 text-white">
-              <Landmark className="w-7 h-7 text-gold" />
+              <BrandLogo className="w-8 h-8 text-white" />
               <span className="font-display text-2xl font-bold tracking-tight">VenueVista</span>
             </Link>
             <p className="text-white/70 text-sm leading-relaxed">

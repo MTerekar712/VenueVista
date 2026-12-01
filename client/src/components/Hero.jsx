@@ -73,7 +73,7 @@ export default function Hero() {
         className="gsap-hero-bg absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
         style={{
           backgroundImage:
-            'url(https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600)',
+            'url(https://images.unsplash.com/photo-1779308936221-89739e035a53?w=1600&auto=format&fit=crop&q=85)',
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/75" />

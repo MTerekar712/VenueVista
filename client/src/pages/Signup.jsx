@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { User, Mail, Phone, Lock, Eye, EyeOff, AlertCircle, Landmark, ArrowRight } from 'lucide-react';
+import { User, Mail, Phone, Lock, Eye, EyeOff, AlertCircle, ArrowRight } from 'lucide-react';
+import BrandLogo from '../components/BrandLogo';
 import { toast } from 'sonner';
 import { useAuth } from '../context/AuthContext';
 import GoogleAuthButton from '../components/auth/GoogleAuthButton';
@@ -104,7 +105,7 @@ export default function Signup() {
         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-7 sm:p-9">
           <div className="text-center mb-7">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-sage text-primary mb-4">
-              <Landmark className="w-6 h-6" />
+              <BrandLogo className="w-7 h-7" />
             </div>
             <h1 className="font-display text-3xl font-bold text-dark mb-1.5">Create Account</h1>
             <p className="text-sm text-muted">
